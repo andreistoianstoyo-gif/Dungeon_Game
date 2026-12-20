@@ -1,0 +1,199 @@
+[gd_scene format=3 uid="uid://155xx7s6y6ta"]
+
+[ext_resource type="Script" uid="uid://dt2ofan62emnk" path="res://scripts/Main.gd" id="1_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://h7qc0l26e7q3" path="res://scenes/alien.tscn" id="2_tefeu"]
+[ext_resource type="Texture2D" uid="uid://bopob67lmmsqh" path="res://assets/sprites/passport_cover.png" id="3_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://cg7jsi70qs0oq" path="res://assets/sprites/rules.png" id="4_tipki"]
+[ext_resource type="Texture2D" uid="uid://mca1ab7nxjgb" path="res://assets/sprites/passport.png" id="5_85g3d"]
+
+[node name="Main" type="Control" unique_id=558037571]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tbgi4")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1605000847]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.22745098, 0.26666668, 0.34509805, 1)
+
+[node name="Booth" type="ColorRect" parent="." unique_id=244505291]
+layout_mode = 0
+offset_left = 415.0
+offset_top = 35.0
+offset_right = 865.0
+offset_bottom = 460.0
+color = Color(0.10980392, 0.13333334, 0.18039216, 1)
+
+[node name="Alien" parent="Booth" unique_id=1036895148 instance=ExtResource("2_tefeu")]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 85.0
+offset_right = 353.0
+offset_bottom = 341.0
+
+[node name="Desk" type="ColorRect" parent="." unique_id=946096197]
+layout_mode = 0
+offset_top = 460.0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.16470589, 0.1882353, 0.24313726, 1)
+
+[node name="PassportButton" type="TextureButton" parent="." unique_id=559684484]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 505.0
+offset_right = 248.0
+offset_bottom = 649.0
+texture_normal = ExtResource("3_o6xl0")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="RulesButton" type="TextureButton" parent="." unique_id=1458162487]
+layout_mode = 0
+offset_left = 1130.0
+offset_top = 20.0
+offset_right = 1250.0
+offset_bottom = 140.0
+texture_normal = ExtResource("4_tipki")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HudLabel" type="Label" parent="." unique_id=83638059]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 20.0
+offset_right = 390.0
+offset_bottom = 60.0
+text = "SCORE: 0 | STRIKES: 0/3"
+
+[node name="FeedbackLabel" type="Label" parent="." unique_id=142571984]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 520.0
+offset_right = 980.0
+offset_bottom = 565.0
+horizontal_alignment = 1
+
+[node name="ApproveButton" type="Button" parent="." unique_id=1552796295]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 600.0
+offset_right = 560.0
+offset_bottom = 680.0
+text = "APPROVE"
+
+[node name="DenyButton" type="Button" parent="." unique_id=21627624]
+layout_mode = 0
+offset_left = 720.0
+offset_top = 600.0
+offset_right = 980.0
+offset_bottom = 680.0
+text = "DENY"
+
+[node name="PassportPopup" type="TextureRect" parent="." unique_id=158500240]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 80.0
+offset_right = 420.0
+offset_bottom = 560.0
+texture = ExtResource("5_85g3d")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClosePassportBtn" type="Button" parent="PassportPopup" unique_id=1574174479]
+layout_mode = 0
+offset_left = 315.0
+offset_top = 10.0
+offset_right = 347.0
+offset_bottom = 42.0
+text = "X
+"
+
+[node name="PassportPhoto" parent="PassportPopup" unique_id=2044414659 instance=ExtResource("2_tefeu")]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 68.0
+offset_right = 128.0
+offset_bottom = 176.0
+
+[node name="DocTitleLabel" type="Label" parent="PassportPopup" unique_id=1600114672]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 22.0
+offset_right = 285.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+horizontal_alignment = 1
+
+[node name="DocInfoLabel" type="Label" parent="PassportPopup" unique_id=1487957125]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 68.0
+offset_right = 330.0
+offset_bottom = 178.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+
+[node name="DocDetailsLabel" type="Label" parent="PassportPopup" unique_id=957927793]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 198.0
+offset_right = 320.0
+offset_bottom = 358.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+
+[node name="RulesPopup" type="Panel" parent="." unique_id=1034469812]
+layout_mode = 0
+offset_left = 940.0
+offset_top = 150.0
+offset_right = 1250.0
+offset_bottom = 470.0
+
+[node name="RulesLabel" type="Label" parent="RulesPopup" unique_id=2017582111]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 294.0
+offset_bottom = 304.0
+text = "Word"
+autowrap_mode = 2
+
+[node name="GameOverPopup" type="Panel" parent="." unique_id=902513875]
+layout_mode = 0
+offset_left = 390.0
+offset_top = 200.0
+offset_right = 890.0
+offset_bottom = 480.0
+
+[node name="GameOverLabel" type="Label" parent="GameOverPopup" unique_id=620238342]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 480.0
+offset_bottom = 165.0
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="RestartButton" type="Button" parent="GameOverPopup" unique_id=619428780]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 185.0
+offset_right = 350.0
+offset_bottom = 245.0
+text = "PLAY AGAIN"
+
+[connection signal="pressed" from="PassportButton" to="." method="_on_passport_button_pressed"]
+[connection signal="pressed" from="RulesButton" to="." method="_on_rules_button_pressed"]
+[connection signal="pressed" from="ApproveButton" to="." method="_on_approve_button_pressed"]
+[connection signal="pressed" from="DenyButton" to="." method="_on_deny_button_pressed"]
+[connection signal="pressed" from="PassportPopup/ClosePassportBtn" to="." method="_on_close_passport_btn_pressed"]
+[connection signal="pressed" from="GameOverPopup/RestartButton" to="." method="_on_restart_button_pressed"]
