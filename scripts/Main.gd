@@ -5,6 +5,7 @@ const MAX_STRIKES: int = 3
 
 @onready var booth_alien = $Booth/Alien
 @onready var passport_popup: TextureRect = $PassportPopup
+@onready var close_passport_btn: Button = $PassportPopup/ClosePassportBtn # [NOU]
 @onready var passport_photo = $PassportPopup/PassportPhoto
 @onready var doc_title_label: Label = $PassportPopup/DocTitleLabel
 @onready var doc_info_label: Label = $PassportPopup/DocInfoLabel
@@ -15,6 +16,12 @@ const MAX_STRIKES: int = 3
 @onready var feedback_label: Label = $FeedbackLabel
 @onready var game_over_popup: Panel = $GameOverPopup
 @onready var game_over_label: Label = $GameOverPopup/GameOverLabel
+@onready var dialogue_label:Label = $DialogueLabel
+
+@export var passport_texture: Texture2D
+@export var id_card_texture: Texture2D
+
+var purposes: Array[String] = ["Just passing by","Work","Travel","Steal...uh visit"]
 
 var first_names: Array[String] = ["Zyx", "Pip", "Bloop", "Krag", "Vex", "Nyx", "Zorp", "Tali", "Drax", "Luma"]
 var last_names: Array[String] = ["Kor", "Xenox", "Vorn", "Zyrax", "Kroll", "Prax", "Torak", "Krix", "Daro", "Bendu"]
@@ -25,12 +32,16 @@ var strikes: int = 0
 var is_game_over: bool = false
 var feedback_timer: float = 0.0
 
+var is_passport_open: bool = false
+var passport_tween: Tween
+
 var current_name: String = ""
 var current_planet: String = ""
 var current_doc_type: String = "PASSPORT"
 var current_doc_id: int = 10000
 var current_expiry: int = 2030
 var current_passport_color: String = "GREEN"
+var current_purpose:String = ""
 
 
 func _ready() -> void:
@@ -38,7 +49,8 @@ func _ready() -> void:
 		"DAILY RULES:\n\n"
 		+ "1. Only PASSPORT is allowed.\n"
 		+ "2. Document must expire AFTER 2026.\n"
-		+ "3. Color on passport must match the alien."
+		+ "3. Color on passport must match the alien.\n"
+		+ "4. Ask about purpose of the visit. Deny if suspicious!"
 	)
 	reset_game()
 
@@ -56,7 +68,7 @@ func reset_game() -> void:
 	is_game_over = false
 	feedback_label.text = ""
 	feedback_timer = 0.0
-	passport_popup.hide()
+	close_passport_instant() 
 	rules_popup.hide()
 	game_over_popup.hide()
 	update_hud()
@@ -64,6 +76,8 @@ func reset_game() -> void:
 
 
 func spawn_next_alien() -> void:
+	current_purpose = purposes.pick_random()
+	dialogue_label.text = ""
 	booth_alien.randomize_alien()
 	passport_photo.copy_traits_from(booth_alien)
 
@@ -95,16 +109,112 @@ func spawn_next_alien() -> void:
 
 	update_passport_ui()
 
-
+#images document
 func update_passport_ui() -> void:
 	doc_title_label.text = current_doc_type
-	doc_info_label.text = "ID: #" + str(current_doc_id) + "\nSECTOR: OUTER"
-	doc_details_label.text = (
-		"NAME: " + current_name + "\n\n"
-		+ "PLANET: " + current_planet + "\n\n"
-		+ "EXPIRES: " + str(current_expiry) + "\n\n"
-		+ "COLOR: " + current_passport_color
-	)
+
+	if current_doc_type == "ID CARD":
+		if id_card_texture != null:
+			passport_popup.texture = id_card_texture
+		passport_popup.self_modulate = Color.WHITE
+		passport_popup.size = Vector2(432, 288)
+		close_passport_btn.position = Vector2(passport_popup.size.x - 40, 8)
+
+		passport_photo.position = Vector2(22, 62)
+		passport_photo.size = Vector2(90, 90)
+
+		doc_title_label.position = Vector2(76, 8)
+		doc_title_label.size = Vector2(270, 28)
+		doc_title_label.add_theme_font_size_override("font_size", 20)
+		doc_title_label.add_theme_color_override("font_color", Color("#78c8ff"))
+
+		doc_info_label.position = Vector2(246, 62)
+		doc_info_label.size = Vector2(170, 56)
+		doc_info_label.add_theme_font_size_override("font_size", 14)
+		doc_info_label.add_theme_constant_override("line_spacing", 6)
+		doc_info_label.text = "ID: #" + str(current_doc_id) + "\nSECTOR: OUTER"
+
+		doc_details_label.position = Vector2(140, 132)
+		doc_details_label.size = Vector2(274, 132)
+		doc_details_label.add_theme_font_size_override("font_size", 14)
+		doc_details_label.add_theme_constant_override("line_spacing", 12)
+		doc_details_label.text = (
+			"NAME: " + current_name + "\n"
+			+ "PLANET: " + current_planet + "\n"
+			+ "EXPIRES: " + str(current_expiry) + "\n"
+			+ "COLOR: " + current_passport_color
+		)
+	else:
+		if passport_texture != null:
+			passport_popup.texture = passport_texture
+
+		if current_doc_type == "STUDENT ID":
+			passport_popup.self_modulate = Color(1.0, 0.78, 0.78)
+			doc_title_label.add_theme_color_override("font_color", Color("#9e1c2b"))
+		else:
+			passport_popup.self_modulate = Color.WHITE
+			doc_title_label.add_theme_color_override("font_color", Color("#1a1f29"))
+
+		passport_popup.size = Vector2(360, 480)
+		close_passport_btn.position = Vector2(passport_popup.size.x - 42, 10)
+
+		passport_photo.position = Vector2(38, 66)
+		passport_photo.size = Vector2(90, 108)
+
+		doc_title_label.position = Vector2(75, 22)
+		doc_title_label.size = Vector2(210, 28)
+		doc_title_label.add_theme_font_size_override("font_size", 16)
+
+		doc_info_label.position = Vector2(154, 68)
+		doc_info_label.size = Vector2(168, 105)
+		doc_info_label.add_theme_font_size_override("font_size", 14)
+		doc_info_label.add_theme_constant_override("line_spacing", 18)
+		doc_info_label.text = (
+			"ID: #" + str(current_doc_id) + "\n"
+			+ "SECTOR: OUTER\n"
+			+ "COLOR: " + current_passport_color
+		)
+
+		doc_details_label.position = Vector2(48, 206)
+		doc_details_label.size = Vector2(270, 130)
+		doc_details_label.add_theme_font_size_override("font_size", 15)
+		doc_details_label.add_theme_constant_override("line_spacing", 26)
+		doc_details_label.text = (
+			"NAME: " + current_name + "\n"
+			+ "PLANET: " + current_planet + "\n"
+			+ "EXPIRES: " + str(current_expiry)
+		)
+
+
+func set_passport_open(should_open: bool) -> void:
+	is_passport_open = should_open
+	if passport_tween:
+		passport_tween.kill()
+
+	passport_popup.pivot_offset = passport_popup.size / 2.0
+	passport_tween = create_tween()
+
+	if should_open:
+		passport_popup.scale = Vector2(0.85, 0.85)
+		passport_popup.modulate.a = 0.0
+		passport_popup.show()
+		passport_tween.set_parallel(true)
+		passport_tween.tween_property(passport_popup, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		passport_tween.tween_property(passport_popup, "modulate:a", 1.0, 0.12)
+	else:
+		passport_tween.set_parallel(true)
+		passport_tween.tween_property(passport_popup, "scale", Vector2(0.85, 0.85), 0.12)
+		passport_tween.tween_property(passport_popup, "modulate:a", 0.0, 0.12)
+		passport_tween.chain().tween_callback(passport_popup.hide)
+
+
+func close_passport_instant() -> void:
+	is_passport_open = false
+	if passport_tween:
+		passport_tween.kill()
+	passport_popup.scale = Vector2.ONE
+	passport_popup.modulate.a = 1.0
+	passport_popup.hide()
 
 
 func evaluate_current_alien() -> Dictionary:
@@ -114,6 +224,8 @@ func evaluate_current_alien() -> Dictionary:
 		return {"valid": false, "reason": "Passport expired in " + str(current_expiry) + "!"}
 	if current_passport_color != booth_alien.chosen_color_name:
 		return {"valid": false, "reason": "Color mismatch (" + current_passport_color + " vs " + booth_alien.chosen_color_name + ")!"}
+	if current_purpose == "Steal...uh visit":
+		return {"valid":false,"reason":"Suspicious purpose!"}
 	return {"valid": true, "reason": ""}
 
 
@@ -135,7 +247,7 @@ func submit_decision(player_approved: bool) -> void:
 		show_feedback("WRONG! " + reason, Color.RED)
 
 	update_hud()
-	passport_popup.hide()
+	close_passport_instant() # [NOU]
 
 	if strikes >= MAX_STRIKES:
 		trigger_game_over()
@@ -161,11 +273,11 @@ func trigger_game_over() -> void:
 
 func _on_passport_button_pressed() -> void:
 	if not is_game_over:
-		passport_popup.visible = not passport_popup.visible
+		set_passport_open(not is_passport_open)
 
 
 func _on_close_passport_btn_pressed() -> void:
-	passport_popup.hide()
+	set_passport_open(false)
 
 
 func _on_rules_button_pressed() -> void:
@@ -195,7 +307,15 @@ func _input(event: InputEvent) -> void:
 		elif event.keycode == KEY_R:
 			rules_popup.visible = not rules_popup.visible
 		elif event.keycode == KEY_P:
-			passport_popup.visible = not passport_popup.visible
+			set_passport_open(not is_passport_open)
 		elif event.keycode == KEY_ESCAPE:
-			passport_popup.hide()
+			set_passport_open(false)
 			rules_popup.hide()
+		elif event.keycode == KEY_1:
+			_on_purpose_button_pressed()
+ 
+
+func _on_purpose_button_pressed() -> void:
+	if is_game_over:
+		return
+	dialogue_label.text = current_purpose

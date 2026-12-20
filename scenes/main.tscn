@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dt2ofan62emnk" path="res://scripts/Main.gd" id="1_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://h7qc0l26e7q3" path="res://scenes/alien.tscn" id="2_tefeu"]
 [ext_resource type="Texture2D" uid="uid://bopob67lmmsqh" path="res://assets/sprites/passport_cover.png" id="3_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://b2o71854jihxd" path="res://assets/sprites/id_card.png" id="3_tefeu"]
 [ext_resource type="Texture2D" uid="uid://cg7jsi70qs0oq" path="res://assets/sprites/rules.png" id="4_tipki"]
 [ext_resource type="Texture2D" uid="uid://mca1ab7nxjgb" path="res://assets/sprites/passport.png" id="5_85g3d"]
 
@@ -14,6 +15,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_tbgi4")
+passport_texture = ExtResource("5_85g3d")
+id_card_texture = ExtResource("3_tefeu")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1605000847]
 layout_mode = 1
@@ -191,9 +194,26 @@ offset_right = 350.0
 offset_bottom = 245.0
 text = "PLAY AGAIN"
 
+[node name="PurposeButton" type="Button" parent="." unique_id=20026078]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 500.0
+offset_right = 500.0
+offset_bottom = 550.0
+text = "[1] PURPOSE?"
+
+[node name="DialogueLabel" type="Label" parent="." unique_id=729958010]
+layout_mode = 0
+offset_left = 415.0
+offset_top = 420.0
+offset_right = 865.0
+offset_bottom = 480.0
+horizontal_alignment = 1
+
 [connection signal="pressed" from="PassportButton" to="." method="_on_passport_button_pressed"]
 [connection signal="pressed" from="RulesButton" to="." method="_on_rules_button_pressed"]
 [connection signal="pressed" from="ApproveButton" to="." method="_on_approve_button_pressed"]
 [connection signal="pressed" from="DenyButton" to="." method="_on_deny_button_pressed"]
 [connection signal="pressed" from="PassportPopup/ClosePassportBtn" to="." method="_on_close_passport_btn_pressed"]
 [connection signal="pressed" from="GameOverPopup/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="PurposeButton" to="." method="_on_purpose_button_pressed"]

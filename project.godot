@@ -27,6 +27,7 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 [gui]
 
 common/auto_focus_strategy=1
+theme/custom_font="uid://ckc8rmygxdy7w"
 
 [input_devices]
 
