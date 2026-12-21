@@ -5,7 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://bopob67lmmsqh" path="res://assets/sprites/passport_cover.png" id="3_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://b2o71854jihxd" path="res://assets/sprites/id_card.png" id="3_tefeu"]
 [ext_resource type="Texture2D" uid="uid://cg7jsi70qs0oq" path="res://assets/sprites/rules.png" id="4_tipki"]
-[ext_resource type="Texture2D" uid="uid://mca1ab7nxjgb" path="res://assets/sprites/passport.png" id="5_85g3d"]
+[ext_resource type="Texture2D" uid="uid://dlfbnvh1jurrv" path="res://assets/sprites/passport.png" id="5_85g3d"]
+[ext_resource type="Texture2D" uid="uid://ptrwhagry18g" path="res://assets/sprites/alien.png" id="7_o6xl0"]
 
 [node name="Main" type="Control" unique_id=558037571]
 layout_mode = 3
@@ -15,8 +16,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_tbgi4")
-passport_texture = ExtResource("5_85g3d")
-id_card_texture = ExtResource("3_tefeu")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1605000847]
 layout_mode = 1
@@ -80,9 +79,9 @@ text = "SCORE: 0 | STRIKES: 0/3"
 [node name="FeedbackLabel" type="Label" parent="." unique_id=142571984]
 layout_mode = 0
 offset_left = 300.0
-offset_top = 520.0
+offset_top = 58.0
 offset_right = 980.0
-offset_bottom = 565.0
+offset_bottom = 103.0
 horizontal_alignment = 1
 
 [node name="ApproveButton" type="Button" parent="." unique_id=1552796295]
@@ -101,56 +100,223 @@ offset_right = 980.0
 offset_bottom = 680.0
 text = "DENY"
 
-[node name="PassportPopup" type="TextureRect" parent="." unique_id=158500240]
-layout_mode = 0
+[node name="PassportPopup" type="Control" parent="." unique_id=67355297]
+anchors_preset = 0
 offset_left = 60.0
 offset_top = 80.0
 offset_right = 420.0
 offset_bottom = 560.0
+
+[node name="PassportLayout" type="TextureRect" parent="PassportPopup" unique_id=2017565728]
+layout_mode = 0
+offset_right = 360.0
+offset_bottom = 480.0
 texture = ExtResource("5_85g3d")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ClosePassportBtn" type="Button" parent="PassportPopup" unique_id=1574174479]
-layout_mode = 0
-offset_left = 315.0
-offset_top = 10.0
-offset_right = 347.0
-offset_bottom = 42.0
-text = "X
-"
+[node name="CloseBtn" type="Button" parent="PassportPopup/PassportLayout" unique_id=1713892363]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.96700007
+anchor_top = 0.025
+anchor_right = 0.96700007
+anchor_bottom = 0.025
+offset_left = -4.1200256
+offset_top = -4.0
+offset_right = 3.8799744
+offset_bottom = 4.0
 
-[node name="PassportPhoto" parent="PassportPopup" unique_id=2044414659 instance=ExtResource("2_tefeu")]
+[node name="Photo" parent="PassportPopup/PassportLayout" unique_id=1395040052 instance=ExtResource("2_tefeu")]
 layout_mode = 0
-offset_left = 40.0
-offset_top = 68.0
-offset_right = 128.0
+offset_left = 45.0
+offset_top = 71.0
+offset_right = 127.0
 offset_bottom = 176.0
+body_textures = Array[Texture2D]([ExtResource("7_o6xl0"), ExtResource("7_o6xl0")])
 
-[node name="DocTitleLabel" type="Label" parent="PassportPopup" unique_id=1600114672]
+[node name="TitleLabel" type="Label" parent="PassportPopup/PassportLayout" unique_id=1198491154]
 layout_mode = 0
-offset_left = 75.0
-offset_top = 22.0
-offset_right = 285.0
-offset_bottom = 50.0
+offset_left = 102.0
+offset_top = 25.0
+offset_right = 265.0
+offset_bottom = 48.0
 theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+theme_override_font_sizes/font_size = 18
+text = "Galactic Passport"
 horizontal_alignment = 1
 
-[node name="DocInfoLabel" type="Label" parent="PassportPopup" unique_id=1487957125]
+[node name="IdLabel" type="Label" parent="PassportPopup/PassportLayout" unique_id=1033879432]
 layout_mode = 0
-offset_left = 150.0
-offset_top = 68.0
-offset_right = 330.0
+offset_left = 163.0
+offset_top = 104.0
+offset_right = 319.0
+offset_bottom = 130.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+theme_override_font_sizes/font_size = 20
+text = "DOC. ID: #325623"
+
+[node name="SectorLabel" type="Label" parent="PassportPopup/PassportLayout" unique_id=569037282]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 153.0
+offset_right = 318.0
 offset_bottom = 178.0
 theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+theme_override_font_sizes/font_size = 20
+text = "Sector: Outer"
 
-[node name="DocDetailsLabel" type="Label" parent="PassportPopup" unique_id=957927793]
+[node name="LimbsLabel" type="Label" parent="PassportPopup/PassportLayout" unique_id=774504853]
 layout_mode = 0
-offset_left = 50.0
-offset_top = 198.0
+offset_left = 167.0
+offset_top = 351.0
 offset_right = 320.0
-offset_bottom = 358.0
+offset_bottom = 378.0
 theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+theme_override_font_sizes/font_size = 20
+text = "Limbs : 4"
+
+[node name="NameLabel" type="Label" parent="PassportPopup/PassportLayout" unique_id=1576209706]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 190.0
+offset_right = 205.0
+offset_bottom = 218.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+theme_override_font_sizes/font_size = 20
+text = "Name: Pip Xenox"
+
+[node name="PlanetLabel" type="Label" parent="PassportPopup/PassportLayout" unique_id=2117305464]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 243.0
+offset_right = 202.0
+offset_bottom = 271.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+theme_override_font_sizes/font_size = 20
+text = "Planet: Zorgon"
+
+[node name="ExpiresLabel" type="Label" parent="PassportPopup/PassportLayout" unique_id=1204450132]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 300.0
+offset_right = 198.0
+offset_bottom = 325.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+theme_override_font_sizes/font_size = 20
+text = "Expires: 2024"
+
+[node name="ClassLabel" type="Label" parent="PassportPopup/PassportLayout" unique_id=1601412544]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 57.0
+offset_right = 315.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+theme_override_font_sizes/font_size = 20
+text = "Class: Transit"
+
+[node name="IdCardLayout" type="TextureRect" parent="PassportPopup" unique_id=681976330]
+visible = false
+layout_mode = 0
+offset_right = 432.0
+offset_bottom = 288.0
+texture = ExtResource("3_tefeu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CloseBtn" type="Button" parent="PassportPopup/IdCardLayout" unique_id=1431717014]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Photo" parent="PassportPopup/IdCardLayout" unique_id=676102049 instance=ExtResource("2_tefeu")]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 61.0
+offset_right = 111.0
+offset_bottom = 148.0
+
+[node name="TitleLabel" type="Label" parent="PassportPopup/IdCardLayout" unique_id=2018591924]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 9.0
+offset_right = 277.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(0.3341018, 0.65507543, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "PLANETARY ID"
+horizontal_alignment = 1
+
+[node name="IdLabel" type="Label" parent="PassportPopup/IdCardLayout" unique_id=1461809850]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 73.0
+offset_right = 379.0
+offset_bottom = 98.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+theme_override_font_sizes/font_size = 20
+text = "ID: #438783"
+
+[node name="SectorLabel" type="Label" parent="PassportPopup/IdCardLayout" unique_id=713013639]
+layout_mode = 0
+offset_left = 241.0
+offset_top = 97.0
+offset_right = 384.0
+offset_bottom = 117.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+theme_override_font_sizes/font_size = 20
+text = "SECTOR: OUTER"
+
+[node name="NameLabel" type="Label" parent="PassportPopup/IdCardLayout" unique_id=658928829]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 124.0
+offset_right = 305.0
+offset_bottom = 149.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+theme_override_font_sizes/font_size = 20
+text = "NAME: Bris Torak"
+
+[node name="PlanetLabel" type="Label" parent="PassportPopup/IdCardLayout" unique_id=343318684]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 151.0
+offset_right = 303.0
+offset_bottom = 176.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+theme_override_font_sizes/font_size = 20
+text = "Planet: Pluto"
+
+[node name="ExpiresLabel" type="Label" parent="PassportPopup/IdCardLayout" unique_id=695224044]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 176.0
+offset_right = 291.0
+offset_bottom = 201.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+theme_override_font_sizes/font_size = 20
+text = "Expires: 2024"
+
+[node name="ClassLabel" type="Label" parent="PassportPopup/IdCardLayout" unique_id=1501336488]
+layout_mode = 0
+offset_left = 239.0
+offset_top = 52.0
+offset_right = 396.0
+offset_bottom = 77.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+theme_override_font_sizes/font_size = 20
+text = "CLASS: TRANSIT"
+
+[node name="LimbsLabel" type="Label" parent="PassportPopup/IdCardLayout" unique_id=926076273]
+layout_mode = 0
+offset_left = 146.0
+offset_top = 204.0
+offset_right = 281.0
+offset_bottom = 229.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+theme_override_font_sizes/font_size = 20
+text = "Limbs: 4"
 
 [node name="RulesPopup" type="Panel" parent="." unique_id=1034469812]
 layout_mode = 0
@@ -202,6 +368,22 @@ offset_right = 500.0
 offset_bottom = 550.0
 text = "[1] PURPOSE?"
 
+[node name="OriginButton" type="Button" parent="." unique_id=1791935980]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 500.0
+offset_right = 740.0
+offset_bottom = 550.0
+text = "[2] ORIGIN?"
+
+[node name="LimbsButton" type="Button" parent="." unique_id=1105308061]
+layout_mode = 0
+offset_left = 780.0
+offset_top = 500.0
+offset_right = 980.0
+offset_bottom = 550.0
+text = "[3] LIMBS?"
+
 [node name="DialogueLabel" type="Label" parent="." unique_id=729958010]
 layout_mode = 0
 offset_left = 415.0
@@ -210,10 +392,77 @@ offset_right = 865.0
 offset_bottom = 480.0
 horizontal_alignment = 1
 
+[node name="BestiaryButton" type="Button" parent="." unique_id=592516693]
+layout_mode = 0
+offset_left = 1110.0
+offset_top = 155.0
+offset_right = 1260.0
+offset_bottom = 199.0
+text = "[B] BESTIARY"
+
+[node name="BestiaryPopup" type="Panel" parent="." unique_id=97120330]
+layout_mode = 0
+offset_left = 910.0
+offset_top = 210.0
+offset_right = 1260.0
+offset_bottom = 630.0
+
+[node name="BestiaryTitle" type="Label" parent="BestiaryPopup" unique_id=1912259105]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 334.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 20
+text = "GALACTIC BESTIARY"
+horizontal_alignment = 1
+
+[node name="BestiaryContent" type="Label" parent="BestiaryPopup" unique_id=1715380080]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_left = 18.0
+offset_top = 52.0
+offset_right = 332.0
+offset_bottom = 352.0
+autowrap_mode = 2
+
+[node name="PrevPageBtn" type="Button" parent="BestiaryPopup" unique_id=230602878]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 365.0
+offset_right = 88.0
+offset_bottom = 403.0
+theme_override_font_sizes/font_size = 20
+text = "<"
+
+[node name="PageLabel" type="Label" parent="BestiaryPopup" unique_id=1252353107]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 372.0
+offset_right = 250.0
+offset_bottom = 400.0
+horizontal_alignment = 1
+
+[node name="NextPageBtn" type="Button" parent="BestiaryPopup" unique_id=557110179]
+layout_mode = 0
+offset_left = 262.0
+offset_top = 365.0
+offset_right = 330.0
+offset_bottom = 403.0
+theme_override_font_sizes/font_size = 20
+text = ">"
+
 [connection signal="pressed" from="PassportButton" to="." method="_on_passport_button_pressed"]
 [connection signal="pressed" from="RulesButton" to="." method="_on_rules_button_pressed"]
 [connection signal="pressed" from="ApproveButton" to="." method="_on_approve_button_pressed"]
 [connection signal="pressed" from="DenyButton" to="." method="_on_deny_button_pressed"]
-[connection signal="pressed" from="PassportPopup/ClosePassportBtn" to="." method="_on_close_passport_btn_pressed"]
+[connection signal="pressed" from="PassportPopup/PassportLayout/CloseBtn" to="." method="_on_close_passport_btn_pressed"]
+[connection signal="pressed" from="PassportPopup/PassportLayout/CloseBtn" to="." method="_on_close_btn_pressed"]
+[connection signal="pressed" from="PassportPopup/IdCardLayout/CloseBtn" to="." method="_on_close_passport_btn_pressed"]
 [connection signal="pressed" from="GameOverPopup/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="PurposeButton" to="." method="_on_purpose_button_pressed"]
+[connection signal="pressed" from="OriginButton" to="." method="_on_origin_button_pressed"]
+[connection signal="pressed" from="LimbsButton" to="." method="_on_limbs_button_pressed"]
+[connection signal="pressed" from="BestiaryButton" to="." method="_on_bestiary_button_pressed"]
+[connection signal="pressed" from="BestiaryPopup/PrevPageBtn" to="." method="_on_prev_page_btn_pressed"]
+[connection signal="pressed" from="BestiaryPopup/NextPageBtn" to="." method="_on_next_page_btn_pressed"]
