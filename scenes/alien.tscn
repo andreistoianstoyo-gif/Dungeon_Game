@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://h7qc0l26e7q3"]
 
-[ext_resource type="Script" uid="uid://dvnb3pfflrf2x" path="res://scenes/Alien.gd" id="1_h100l"]
+[ext_resource type="Script" uid="uid://dvnb3pfflrf2x" path="res://scripts/Alien.gd" id="1_h100l"]
 [ext_resource type="Texture2D" uid="uid://ptrwhagry18g" path="res://assets/sprites/alien.png" id="2_u8rjw"]
 
 [node name="Alien" type="Control" unique_id=1036895148]

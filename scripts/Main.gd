@@ -3,7 +3,8 @@ extends Control
 const CURRENT_YEAR: int = 2026
 const MAX_STRIKES: int = 3
 const MAX_DAYS: int = 7
-const ALIENS_PER_DAY: int = 5
+const MIN_ALIENS_PER_DAY: int = 5
+const MAX_ALIENS_PER_DAY: int = 10
 const SPECIES_PER_PAGE: int = 2
 
 #NODES REFERENCES
@@ -40,7 +41,6 @@ var safe_purposes: Array[String] = ["Just passing by","Work","Travel"]
 var bad_purposes: Array[String] = ["Steal...uh your heart","Bombing... the pool","Killing... the vibe"]
 var first_names: Array[String] = ["Zyx", "Pip", "Bloop", "Gorgon", "Vela", "Beene","Krag", "Vex", "Nyx", "Nory","Zorp", "Quix", "Tlop", "Tali", "Morb", "Florp", "Drax", "Styla", "Rix", "Kale", "Lavi","Olo", "Mori", "Kael", "Klarp", "Bris", "Plip", "Tke", "Xeno", "Vornak", "Luma", "Plorb","Jole", "Gar"]
 var last_names: Array[String] = ["Kor","Xenox","De Lerak","Nueva","Busi", "Vorn", "Zyrax", "Durla","Kroll", "Naschkov","Prax","Jonie", "Splik", "Torak", "Krix", "Daro","Bendu", "Dalv", "Qir", "Lap",]
-var planets: Array[String] = ["Mars", "Zorgon", "Volor", "Darolan", "Titan", "Pluto", "Alpha-Qent", "Pandora", "Kira"]
 var possible_limbs: Array[int] = [2,4,6,8]
 
 #GAME STATE
@@ -48,6 +48,7 @@ var score: int = 0
 var strikes: int = 0
 var day: int = 1
 var aliens_today: int = 0
+var aliens_per_day: int = 5
 var bestiary_page: int = 0
 var is_game_over: bool = false
 var feedback_timer: float = 0.0
@@ -67,12 +68,16 @@ var current_purpose: String = ""
 var spoken_planet: String = ""
 var spoken_limbs: int = 4
 var is_lying:bool = false
+var consecutive_anomalies: int = 0
 
 
 func _ready() -> void:
 	species_names.clear()
 	for planet_key in BESTIARY_DATA.keys():
 		species_names.append(str(planet_key))
+	aliens_today = 0
+	consecutive_anomalies = 0
+	aliens_per_day = randi_range(MIN_ALIENS_PER_DAY,MAX_ALIENS_PER_DAY)
 	reset_game()
 
 
@@ -156,7 +161,12 @@ func spawn_next_alien() -> void:
 	is_lying = false
 
 	
-	if randf() < 0.50:
+	var anomaly_chance:float = 0.25 + (day - 1) * 0.05
+	var is_first_alien:bool = (day == 1 and aliens_today == 0)
+	var should_have_anomaly: bool = (not is_first_alien) and (consecutive_anomalies < 2) and (randf() < anomaly_chance)
+	
+	if should_have_anomaly:
+		consecutive_anomalies += 1
 		var possible_anomalies: Array[String] = ["expired", "wrong_doc"]
 		if day >= 2:
 			possible_anomalies.append("bad_purpose")
@@ -194,7 +204,8 @@ func spawn_next_alien() -> void:
 					fake_limbs.append(n)
 			current_limbs = fake_limbs.pick_random()
 			spoken_limbs = current_limbs
-
+	else:
+		consecutive_anomalies = 0
 	update_passport_ui()
 
 func update_passport_ui() -> void:
@@ -322,13 +333,14 @@ func submit_decision(player_approved: bool) -> void:
 		trigger_end_screen(false)
 		return
 
-	if aliens_today >= ALIENS_PER_DAY:
+	if aliens_today >= aliens_per_day:
 		day += 1
 		aliens_today = 0
 		if day > MAX_DAYS:
 			update_hud()
 			trigger_end_screen(true)
 			return
+		aliens_per_day = randi_range(MIN_ALIENS_PER_DAY,MAX_ALIENS_PER_DAY)
 		update_rules_text()
 		rules_popup.show()
 		bestiary_popup.hide()
@@ -347,7 +359,7 @@ func show_feedback(message: String, color: Color) -> void:
 func update_hud() -> void:
 	hud_label.text = (
 		"DAY: " + str(day) + "/" + str(MAX_DAYS)
-		+ " (" + str(aliens_today) + "/" + str(ALIENS_PER_DAY) + ")"
+		+ " (" + str(aliens_today) + "/" + str(aliens_per_day) + ")"
 		+ " | SCORE: " + str(score)
 		+ " | STRIKES: " + str(strikes) + "/" + str(MAX_STRIKES)
 	)
