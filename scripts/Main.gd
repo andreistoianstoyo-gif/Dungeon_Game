@@ -7,32 +7,39 @@ const MIN_ALIENS_PER_DAY: int = 5
 const MAX_ALIENS_PER_DAY: int = 10
 const SPECIES_PER_PAGE: int = 2
 
+const STAMP_APPROVED_TEXTURE := preload("res://assets/sprites/Approved.png")
+const STAMP_DENIED_TEXTURE := preload("res://assets/sprites/Denied.png")
+
 #NODES REFERENCES
+@onready var booth = $Booth
 @onready var booth_alien = $Booth/Alien
+@onready var passport_button: TextureButton = $PassportButton
 @onready var passport_popup: Control = $PassportPopup
 @onready var passport_layout: TextureRect = $PassportPopup/PassportLayout
 @onready var id_card_layout: TextureRect = $PassportPopup/IdCardLayout
-@onready var rules_popup: Panel = $RulesPopup
+@onready var rules_popup: Control = $RulesPopup
 @onready var rules_label: Label = $RulesPopup/RulesLabel
-@onready var bestiary_popup: Panel = $BestiaryPopup
-@onready var bestiary_content: Label = $BestiaryPopup/BestiaryContent
+@onready var bestiary_popup: Control = $BestiaryPopup
+@onready var left_page_label: Label = $BestiaryPopup/LeftPageLabel
+@onready var right_page_label: Label = $BestiaryPopup/RightPageLabel
 @onready var page_label: Label = $BestiaryPopup/PageLabel
 @onready var hud_label: Label = $HudLabel
 @onready var feedback_label: Label = $FeedbackLabel
 @onready var game_over_popup: Panel = $GameOverPopup
 @onready var game_over_label: Label = $GameOverPopup/GameOverLabel
 @onready var dialogue_label:Label = $DialogueLabel
+@onready var stamp_mark: TextureRect = $StampMark
 
 #GENERATION DATAS
 const BESTIARY_DATA: Dictionary = {
 	"Mars": {"eyes": 2, "colour": "GREEN", "limbs": 4, "head": "round", "accessory": "antennae"},
 	"Zorgon": {"eyes": 2, "colour": "PURPLE", "limbs": 6, "head": "square", "accessory": "horns"},
 	"Volor": {"eyes": 1, "colour": "ORANGE", "limbs": 2, "head": "pear", "accessory": "crest"},
-	"Darolan": {"eyes": 6, "colour": "YELLOW", "limbs": 2, "head": "wide", "accessory": "ears"},
+	"Darolan": {"eyes": 6, "colour": "YELLOW", "limbs": 2, "head": "wide", "accessory": "horns"},
 	"Titan": {"eyes": 2, "colour": "RED", "limbs": 8, "head": "oval", "accessory": "horns"},
-	"Pluto": {"eyes": 4, "colour": "ORANGE", "limbs": 4, "head": "pear", "accessory": "ears"},
-	"Alpha-Qent": {"eyes": 3, "colour": "BLUE", "limbs": 6, "head": "round", "accessory": "antennae"},
-	"Pandora": {"eyes": 2, "colour": "BLUE", "limbs": 4, "head": "oval", "accessory": "ears"},
+	"Pluto": {"eyes": 4, "colour": "ORANGE", "limbs": 4, "head": "pear", "accessory": "antennae"},
+	"Alpha-Qent": {"eyes": 4, "colour": "BLUE", "limbs": 6, "head": "round", "accessory": "antennae"},
+	"Pandora": {"eyes": 2, "colour": "BLUE", "limbs": 4, "head": "oval", "accessory": "crest"},
 	"Kira": {"eyes": 4, "colour": "PINK", "limbs": 6, "head": "wide", "accessory": "crest"},
 }
 
@@ -51,18 +58,32 @@ var aliens_today: int = 0
 var aliens_per_day: int = 5
 var bestiary_page: int = 0
 var is_game_over: bool = false
+var is_transitioning: bool = false
 var feedback_timer: float = 0.0
 
 var is_passport_open: bool = false
 var passport_tween: Tween
+var passport_slide_tween: Tween
 var active_doc_layout: TextureRect = null
+
+#ANIMATION STATE
+var main_home_pos: Vector2 = Vector2.ZERO
+var alien_home_pos: Vector2 = Vector2.ZERO
+var passport_home_pos: Vector2 = Vector2.ZERO
+var alien_idle_tween: Tween
+var alien_move_tween: Tween
+var dialogue_tween: Tween
+var stamp_tween: Tween
+var shake_tween: Tween
+var bestiary_flip_tween: Tween
 
 #CURRENT ALIEN DATA
 var current_name: String = ""
 var current_planet: String = ""
+var current_mouth: String = "neutral"
 var current_doc_type: String = "PASSPORT"
 var current_doc_id: int = 10000
-var current_expiry: int = 2030
+var current_expire_date: int = 2030
 var current_limbs: int = 4
 var current_purpose: String = ""
 var spoken_planet: String = ""
@@ -72,15 +93,24 @@ var consecutive_anomalies: int = 0
 
 
 func _ready() -> void:
+	main_home_pos = position
+	alien_home_pos = booth_alien.position
+	passport_home_pos = passport_button.position
+	stamp_mark.hide()
+	
+	for button_path in ["ApproveButton","DenyButton","RulesButton","BestiaryButton","PassportButton","PurposeButton","OriginButton","LimbsButton"]:
+		if has_node(button_path):
+			setup_button_juice(get_node(button_path))
+			
 	species_names.clear()
 	for planet_key in BESTIARY_DATA.keys():
 		species_names.append(str(planet_key))
 	aliens_today = 0
 	consecutive_anomalies = 0
-	aliens_per_day = randi_range(MIN_ALIENS_PER_DAY,MAX_ALIENS_PER_DAY)
+	aliens_per_day = randi_range(MIN_ALIENS_PER_DAY, MAX_ALIENS_PER_DAY)
 	reset_game()
-
-
+	
+	
 func _process(delta: float) -> void:
 	if feedback_timer > 0.0:
 		feedback_timer -= delta
@@ -95,6 +125,7 @@ func reset_game() -> void:
 	aliens_today = 0
 	bestiary_page = 0
 	is_game_over = false
+	is_transitioning = false
 	feedback_label.text = ""
 	feedback_timer = 0.0
 	close_passport_instant()
@@ -122,62 +153,75 @@ func update_rules_text() -> void:
 
 func update_bestiary_ui() ->void:
 	var total_pages: int = maxi(1, int(ceil(float(species_names.size()) / float(SPECIES_PER_PAGE))))
-	var start_idx: int = bestiary_page * SPECIES_PER_PAGE
-	var end_idx: int = mini(start_idx + SPECIES_PER_PAGE, species_names.size())
-	var text_out: String = ""
-	
-	for i in range(start_idx,end_idx):
-		var planet_name: String = species_names[i]
-		var traits: Dictionary = BESTIARY_DATA[planet_name]
-		text_out += planet_name.to_upper() + "\n"
-		text_out += " LIMBS: " + str(traits["limbs"]) + "  |  EYES: " + str(traits["eyes"]) + "\n"
-		text_out += "  COLOR: " + str(traits["colour"]) + "\n"
-		text_out += "  HEAD: " + str(traits["head"]).to_upper() + "  |  TRAIT: " + str(traits["accessory"]).to_upper() + "\n\n"
-	
-	bestiary_content.text = text_out.strip_edges()
+	var start_index:int = bestiary_page * SPECIES_PER_PAGE
+	left_page_label.text = format_species_entry(start_index)
+	right_page_label.text = format_species_entry(start_index + 1)
 	page_label.text = "PAGE " + str(bestiary_page + 1) + "/" + str(total_pages)
+
+
+func format_species_entry(index: int) -> String:
+	if index >= species_names.size():
+		return ""
+	var planet_name: String = species_names[index]
+	var traits: Dictionary = BESTIARY_DATA[planet_name]
+	return (planet_name.to_upper() + "\n\n" + "LIMBS: " + str(traits["limbs"]) + "\n" + "EYES: " + str(traits["eyes"]) + "\n" + "COLOR " + str(traits["colour"]) + "\n" + "HEAD: " + str(traits["head"]) + "\n" + "TRAIT: " + str(traits["accessory"]).to_upper())
 
 
 func change_bestiary_page(direction: int) -> void:
 	var total_pages: int = maxi(1, int(ceil(float(species_names.size()) / float(SPECIES_PER_PAGE))))
 	bestiary_page = posmod(bestiary_page + direction, total_pages)
-	update_bestiary_ui()
+	
+	if bestiary_flip_tween and bestiary_flip_tween.is_valid():
+		bestiary_flip_tween.kill()
+	left_page_label.pivot_offset = left_page_label.size / 2.0
+	right_page_label.pivot_offset = right_page_label.size / 2.0
+	
+	bestiary_flip_tween = create_tween()
+	bestiary_flip_tween.set_parallel(true)
+	bestiary_flip_tween.tween_property(left_page_label, "scale:x", 0.0, 0.007)
+	bestiary_flip_tween.tween_property(right_page_label, "scale:x", 0.0, 0.007)
+	bestiary_flip_tween.chain().tween_callback(update_bestiary_ui)
+	bestiary_flip_tween.chain().set_parallel(true)
+	bestiary_flip_tween.tween_property(left_page_label, "scale:x", 1.0, 0.09)
+	bestiary_flip_tween.tween_property(right_page_label, "scale:x", 1.0, 0.09)
 
 
 func spawn_next_alien() -> void:
-	dialogue_label.text = ""
-	booth_alien.randomize_alien()
-
+	set_dialogue("")
+	
 	current_name = first_names.pick_random() + " " + last_names.pick_random()
 	current_planet = species_names.pick_random()
-	current_doc_id = randi_range(10000, 999999)
+	current_mouth = booth_alien.get_random_mouth()
+	current_doc_id = randi_range(10000,99999)
 	current_doc_type = "PASSPORT"
-	current_expiry = randi_range(2027, 2040)
+	current_expire_date = randi_range(2027,2040)
 	current_limbs = int(BESTIARY_DATA[current_planet]["limbs"])
 	current_purpose = safe_purposes.pick_random()
-
+	
 	spoken_planet = current_planet
 	spoken_limbs = current_limbs
 	is_lying = false
-
 	
-	var anomaly_chance:float = 0.25 + (day - 1) * 0.05
-	var is_first_alien:bool = (day == 1 and aliens_today == 0)
+	var traits: Dictionary = BESTIARY_DATA[current_planet]
+	booth_alien.apply_alien(traits["head"], traits["eyes"], traits["colour"], traits["accessory"], current_mouth)
+	
+	var anomaly_chance: float = 0.25 + (day - 1) * 0.05
+	var is_first_alien: bool = (day == 1 and aliens_today == 0)
 	var should_have_anomaly: bool = (not is_first_alien) and (consecutive_anomalies < 2) and (randf() < anomaly_chance)
 	
 	if should_have_anomaly:
 		consecutive_anomalies += 1
 		var possible_anomalies: Array[String] = ["expired", "wrong_doc"]
 		if day >= 2:
-			possible_anomalies.append("bad_purpose")
+			possible_anomalies.append("bad_purposes")
 		if day >= 3:
 			possible_anomalies.append("lie_origin")
 			possible_anomalies.append("lie_limbs")
 			possible_anomalies.append("wrong_limbs")
-
+			
 		var anomaly: String = possible_anomalies.pick_random()
 		if anomaly == "expired":
-			current_expiry = randi_range(2022, CURRENT_YEAR)
+			current_expire_date = randi_range(2022, CURRENT_YEAR)
 		elif anomaly == "wrong_doc":
 			var bad_docs: Array[String] = ["ID CARD", "STUDENT ID"]
 			current_doc_type = bad_docs.pick_random()
@@ -206,8 +250,11 @@ func spawn_next_alien() -> void:
 			spoken_limbs = current_limbs
 	else:
 		consecutive_anomalies = 0
-	update_passport_ui()
 
+	update_passport_ui()
+	animate_alien_in()
+	animate_passport_in()
+	
 func update_passport_ui() -> void:
 	var doc_title: String = "Galactic Passport"
 	var id_prefix: String = "DOC. ID: #"

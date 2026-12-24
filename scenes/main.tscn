@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://155xx7s6y6ta"]
 
 [ext_resource type="Script" uid="uid://dt2ofan62emnk" path="res://scripts/Main.gd" id="1_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://8g383172gd1k" path="res://assets/sprites/Background2.png" id="2_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://h7qc0l26e7q3" path="res://scenes/alien.tscn" id="2_tefeu"]
 [ext_resource type="Texture2D" uid="uid://bopob67lmmsqh" path="res://assets/sprites/passport_cover.png" id="3_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://b2o71854jihxd" path="res://assets/sprites/id_card.png" id="3_tefeu"]
-[ext_resource type="Texture2D" uid="uid://cg7jsi70qs0oq" path="res://assets/sprites/rules.png" id="4_tipki"]
 [ext_resource type="Texture2D" uid="uid://dlfbnvh1jurrv" path="res://assets/sprites/passport.png" id="5_85g3d"]
-[ext_resource type="Texture2D" uid="uid://ptrwhagry18g" path="res://assets/sprites/alien.png" id="7_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://b4ehjdplslp1d" path="res://assets/sprites/RulesIcon.png" id="5_trceg"]
+[ext_resource type="Texture2D" uid="uid://betubawk5t5xe" path="res://assets/sprites/BestiaryIcon.png" id="6_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://coyq8vew3sxbk" path="res://assets/sprites/ApproveStamp.png" id="7_jkv2x"]
+[ext_resource type="Texture2D" uid="uid://dp3d4adpf28ao" path="res://assets/sprites/DenyStamp.png" id="8_jbj1t"]
+[ext_resource type="Texture2D" uid="uid://crj5ggqpee0xl" path="res://assets/sprites/RulesPanel.png" id="11_muem4"]
+[ext_resource type="Texture2D" uid="uid://siqpo0ifuwx2" path="res://assets/sprites/BestiaryPanel.png" id="12_dp3eg"]
 
 [node name="Main" type="Control" unique_id=558037571]
 layout_mode = 3
@@ -17,22 +22,27 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_tbgi4")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1605000847]
+[node name="Background" type="TextureRect" parent="." unique_id=465062505]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -32.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.22745098, 0.26666668, 0.34509805, 1)
+texture = ExtResource("2_eb6dy")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Booth" type="ColorRect" parent="." unique_id=244505291]
-layout_mode = 0
+[node name="Booth" type="Control" parent="." unique_id=1579030618]
+clip_contents = true
+anchors_preset = 0
 offset_left = 415.0
 offset_top = 35.0
 offset_right = 865.0
 offset_bottom = 460.0
-color = Color(0.10980392, 0.13333334, 0.18039216, 1)
+mouse_filter = 2
 
 [node name="Alien" parent="Booth" unique_id=1036895148 instance=ExtResource("2_tefeu")]
 layout_mode = 0
@@ -40,13 +50,6 @@ offset_left = 97.0
 offset_top = 85.0
 offset_right = 353.0
 offset_bottom = 341.0
-
-[node name="Desk" type="ColorRect" parent="." unique_id=946096197]
-layout_mode = 0
-offset_top = 460.0
-offset_right = 1280.0
-offset_bottom = 720.0
-color = Color(0.16470589, 0.1882353, 0.24313726, 1)
 
 [node name="PassportButton" type="TextureButton" parent="." unique_id=559684484]
 layout_mode = 0
@@ -59,21 +62,86 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="RulesButton" type="TextureButton" parent="." unique_id=1458162487]
+visible = false
 layout_mode = 0
 offset_left = 1130.0
-offset_top = 20.0
+offset_top = 68.0
 offset_right = 1250.0
-offset_bottom = 140.0
-texture_normal = ExtResource("4_tipki")
+offset_bottom = 188.0
+texture_normal = ExtResource("5_trceg")
 ignore_texture_size = true
 stretch_mode = 5
 
+[node name="BestiaryButton" type="TextureButton" parent="." unique_id=1622904627]
+visible = false
+layout_mode = 0
+offset_left = 1130.0
+offset_top = 204.0
+offset_right = 1250.0
+offset_bottom = 324.0
+texture_normal = ExtResource("6_a8y0u")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ApproveButton" type="TextureButton" parent="." unique_id=1363578884]
+layout_mode = 0
+offset_left = 751.0
+offset_top = 432.0
+offset_right = 823.0
+offset_bottom = 504.0
+texture_normal = ExtResource("7_jkv2x")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="DenyButton" type="TextureButton" parent="." unique_id=125753982]
+layout_mode = 0
+offset_left = 831.0
+offset_top = 432.0
+offset_right = 903.0
+offset_bottom = 504.0
+texture_normal = ExtResource("8_jbj1t")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PurposeButton" type="Button" parent="." unique_id=20026078]
+layout_mode = 0
+offset_left = 358.0
+offset_top = 567.0
+offset_right = 516.0
+offset_bottom = 607.0
+text = "[1] PURPOSE?"
+
+[node name="OriginButton" type="Button" parent="." unique_id=1791935980]
+layout_mode = 0
+offset_left = 551.0
+offset_top = 567.0
+offset_right = 709.0
+offset_bottom = 607.0
+text = "[2] ORIGIN?"
+
+[node name="LimbsButton" type="Button" parent="." unique_id=1105308061]
+layout_mode = 0
+offset_left = 741.0
+offset_top = 567.0
+offset_right = 889.0
+offset_bottom = 607.0
+text = "[3] LIMBS?"
+
+[node name="DialogueLabel" type="Label" parent="." unique_id=729958010]
+visible = false
+layout_mode = 0
+offset_left = 415.0
+offset_top = 420.0
+offset_right = 865.0
+offset_bottom = 480.0
+horizontal_alignment = 1
+
 [node name="HudLabel" type="Label" parent="." unique_id=83638059]
 layout_mode = 0
-offset_left = 30.0
-offset_top = 20.0
-offset_right = 390.0
-offset_bottom = 60.0
+offset_left = -20.0
+offset_top = 35.0
+offset_right = 340.0
+offset_bottom = 75.0
 text = "SCORE: 0 | STRIKES: 0/3"
 
 [node name="FeedbackLabel" type="Label" parent="." unique_id=142571984]
@@ -84,22 +152,6 @@ offset_right = 980.0
 offset_bottom = 103.0
 horizontal_alignment = 1
 
-[node name="ApproveButton" type="Button" parent="." unique_id=1552796295]
-layout_mode = 0
-offset_left = 300.0
-offset_top = 600.0
-offset_right = 560.0
-offset_bottom = 680.0
-text = "APPROVE"
-
-[node name="DenyButton" type="Button" parent="." unique_id=21627624]
-layout_mode = 0
-offset_left = 720.0
-offset_top = 600.0
-offset_right = 980.0
-offset_bottom = 680.0
-text = "DENY"
-
 [node name="PassportPopup" type="Control" parent="." unique_id=67355297]
 anchors_preset = 0
 offset_left = 60.0
@@ -108,6 +160,7 @@ offset_right = 420.0
 offset_bottom = 560.0
 
 [node name="PassportLayout" type="TextureRect" parent="PassportPopup" unique_id=2017565728]
+visible = false
 layout_mode = 0
 offset_right = 360.0
 offset_bottom = 480.0
@@ -133,7 +186,6 @@ offset_left = 45.0
 offset_top = 71.0
 offset_right = 127.0
 offset_bottom = 176.0
-body_textures = Array[Texture2D]([ExtResource("7_o6xl0"), ExtResource("7_o6xl0")])
 
 [node name="TitleLabel" type="Label" parent="PassportPopup/PassportLayout" unique_id=1198491154]
 layout_mode = 0
@@ -318,24 +370,105 @@ theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
 theme_override_font_sizes/font_size = 20
 text = "Limbs: 4"
 
-[node name="RulesPopup" type="Panel" parent="." unique_id=1034469812]
-layout_mode = 0
+[node name="RulesPopup" type="Control" parent="." unique_id=837954355]
+visible = false
+anchors_preset = 0
 offset_left = 940.0
 offset_top = 150.0
 offset_right = 1250.0
 offset_bottom = 470.0
 
+[node name="PanelBg" type="TextureRect" parent="RulesPopup" unique_id=810116179]
+custom_minimum_size = Vector2(360, 480)
+layout_mode = 0
+offset_left = -65.0
+offset_top = -38.0
+offset_right = 295.0
+offset_bottom = 442.0
+mouse_filter = 2
+texture = ExtResource("11_muem4")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="RulesLabel" type="Label" parent="RulesPopup" unique_id=2017582111]
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 0
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 294.0
-offset_bottom = 304.0
+offset_left = -18.0
+offset_top = 57.0
+offset_right = 252.0
+offset_bottom = 345.0
 text = "Word"
 autowrap_mode = 2
 
+[node name="BestiaryPopup" type="Control" parent="." unique_id=170663950]
+anchors_preset = 0
+offset_left = 910.0
+offset_top = 210.0
+offset_right = 1260.0
+offset_bottom = 630.0
+
+[node name="PanelBg" type="TextureRect" parent="BestiaryPopup" unique_id=554720268]
+layout_mode = 0
+offset_left = -77.0
+offset_top = -56.0
+offset_right = 355.0
+offset_bottom = 268.0
+mouse_filter = 2
+texture = ExtResource("12_dp3eg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LeftPageLabel" type="Label" parent="BestiaryPopup" unique_id=1715380080]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_left = -48.0
+offset_top = -36.0
+offset_right = 128.0
+offset_bottom = 206.0
+autowrap_mode = 2
+
+[node name="RightPageLabel" type="Label" parent="BestiaryPopup" unique_id=1921964387]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_left = 149.0
+offset_top = -34.0
+offset_right = 325.0
+offset_bottom = 208.0
+autowrap_mode = 2
+
+[node name="PrevPageBtn" type="Button" parent="BestiaryPopup" unique_id=230602878]
+layout_mode = 0
+offset_left = -71.0
+offset_top = 273.0
+offset_right = -51.0
+offset_bottom = 306.0
+theme_override_font_sizes/font_size = 20
+text = "<"
+
+[node name="PageLabel" type="Label" parent="BestiaryPopup" unique_id=1252353107]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 372.0
+offset_right = 250.0
+offset_bottom = 400.0
+horizontal_alignment = 1
+
+[node name="NextPageBtn" type="Button" parent="BestiaryPopup" unique_id=557110179]
+layout_mode = 0
+offset_left = 327.0
+offset_top = 278.0
+offset_right = 347.0
+offset_bottom = 311.0
+theme_override_font_sizes/font_size = 20
+text = ">"
+
+[node name="StampMark" type="TextureRect" parent="." unique_id=1881541320]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="GameOverPopup" type="Panel" parent="." unique_id=902513875]
+visible = false
 layout_mode = 0
 offset_left = 390.0
 offset_top = 200.0
@@ -360,109 +493,17 @@ offset_right = 350.0
 offset_bottom = 245.0
 text = "PLAY AGAIN"
 
-[node name="PurposeButton" type="Button" parent="." unique_id=20026078]
-layout_mode = 0
-offset_left = 300.0
-offset_top = 500.0
-offset_right = 500.0
-offset_bottom = 550.0
-text = "[1] PURPOSE?"
-
-[node name="OriginButton" type="Button" parent="." unique_id=1791935980]
-layout_mode = 0
-offset_left = 540.0
-offset_top = 500.0
-offset_right = 740.0
-offset_bottom = 550.0
-text = "[2] ORIGIN?"
-
-[node name="LimbsButton" type="Button" parent="." unique_id=1105308061]
-layout_mode = 0
-offset_left = 780.0
-offset_top = 500.0
-offset_right = 980.0
-offset_bottom = 550.0
-text = "[3] LIMBS?"
-
-[node name="DialogueLabel" type="Label" parent="." unique_id=729958010]
-layout_mode = 0
-offset_left = 415.0
-offset_top = 420.0
-offset_right = 865.0
-offset_bottom = 480.0
-horizontal_alignment = 1
-
-[node name="BestiaryButton" type="Button" parent="." unique_id=592516693]
-layout_mode = 0
-offset_left = 1110.0
-offset_top = 155.0
-offset_right = 1260.0
-offset_bottom = 199.0
-text = "[B] BESTIARY"
-
-[node name="BestiaryPopup" type="Panel" parent="." unique_id=97120330]
-layout_mode = 0
-offset_left = 910.0
-offset_top = 210.0
-offset_right = 1260.0
-offset_bottom = 630.0
-
-[node name="BestiaryTitle" type="Label" parent="BestiaryPopup" unique_id=1912259105]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 334.0
-offset_bottom = 42.0
-theme_override_font_sizes/font_size = 20
-text = "GALACTIC BESTIARY"
-horizontal_alignment = 1
-
-[node name="BestiaryContent" type="Label" parent="BestiaryPopup" unique_id=1715380080]
-custom_minimum_size = Vector2(1, 0)
-layout_mode = 0
-offset_left = 18.0
-offset_top = 52.0
-offset_right = 332.0
-offset_bottom = 352.0
-autowrap_mode = 2
-
-[node name="PrevPageBtn" type="Button" parent="BestiaryPopup" unique_id=230602878]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 365.0
-offset_right = 88.0
-offset_bottom = 403.0
-theme_override_font_sizes/font_size = 20
-text = "<"
-
-[node name="PageLabel" type="Label" parent="BestiaryPopup" unique_id=1252353107]
-layout_mode = 0
-offset_left = 100.0
-offset_top = 372.0
-offset_right = 250.0
-offset_bottom = 400.0
-horizontal_alignment = 1
-
-[node name="NextPageBtn" type="Button" parent="BestiaryPopup" unique_id=557110179]
-layout_mode = 0
-offset_left = 262.0
-offset_top = 365.0
-offset_right = 330.0
-offset_bottom = 403.0
-theme_override_font_sizes/font_size = 20
-text = ">"
-
 [connection signal="pressed" from="PassportButton" to="." method="_on_passport_button_pressed"]
 [connection signal="pressed" from="RulesButton" to="." method="_on_rules_button_pressed"]
+[connection signal="pressed" from="BestiaryButton" to="." method="_on_bestiary_button_pressed"]
 [connection signal="pressed" from="ApproveButton" to="." method="_on_approve_button_pressed"]
 [connection signal="pressed" from="DenyButton" to="." method="_on_deny_button_pressed"]
-[connection signal="pressed" from="PassportPopup/PassportLayout/CloseBtn" to="." method="_on_close_btn_pressed"]
-[connection signal="pressed" from="PassportPopup/PassportLayout/CloseBtn" to="." method="_on_close_passport_btn_pressed"]
-[connection signal="pressed" from="PassportPopup/IdCardLayout/CloseBtn" to="." method="_on_close_passport_btn_pressed"]
-[connection signal="pressed" from="GameOverPopup/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="PurposeButton" to="." method="_on_purpose_button_pressed"]
 [connection signal="pressed" from="OriginButton" to="." method="_on_origin_button_pressed"]
 [connection signal="pressed" from="LimbsButton" to="." method="_on_limbs_button_pressed"]
-[connection signal="pressed" from="BestiaryButton" to="." method="_on_bestiary_button_pressed"]
+[connection signal="pressed" from="PassportPopup/PassportLayout/CloseBtn" to="." method="_on_close_btn_pressed"]
+[connection signal="pressed" from="PassportPopup/PassportLayout/CloseBtn" to="." method="_on_close_passport_btn_pressed"]
+[connection signal="pressed" from="PassportPopup/IdCardLayout/CloseBtn" to="." method="_on_close_passport_btn_pressed"]
 [connection signal="pressed" from="BestiaryPopup/PrevPageBtn" to="." method="_on_prev_page_btn_pressed"]
 [connection signal="pressed" from="BestiaryPopup/NextPageBtn" to="." method="_on_next_page_btn_pressed"]
+[connection signal="pressed" from="GameOverPopup/RestartButton" to="." method="_on_restart_button_pressed"]

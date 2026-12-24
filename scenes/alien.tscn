@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://h7qc0l26e7q3"]
 
 [ext_resource type="Script" uid="uid://dvnb3pfflrf2x" path="res://scripts/Alien.gd" id="1_h100l"]
-[ext_resource type="Texture2D" uid="uid://ptrwhagry18g" path="res://assets/sprites/alien.png" id="2_u8rjw"]
 
 [node name="Alien" type="Control" unique_id=1036895148]
 layout_mode = 3
@@ -9,15 +8,15 @@ anchors_preset = 0
 offset_right = 256.0
 offset_bottom = 256.0
 script = ExtResource("1_h100l")
-body_textures = Array[Texture2D]([ExtResource("2_u8rjw")])
 
-[node name="Body" type="TextureRect" parent="." unique_id=1909685470]
+[node name="Head" type="TextureRect" parent="." unique_id=1909685470]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
@@ -28,6 +27,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Mouth" type="TextureRect" parent="." unique_id=941767151]
 layout_mode = 1
@@ -36,6 +38,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Accessory" type="TextureRect" parent="." unique_id=1622304598]
 layout_mode = 1
@@ -44,3 +49,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
