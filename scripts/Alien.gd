@@ -31,7 +31,7 @@ const MOUTH_TEXTURES:= {
 
 const ACCESSORY_TEXTURES:= {
 	"antennae": preload("res://assets/sprites/accessories/Antennae.png"),
-	"cres": preload("res://assets/sprites/accessories/Crest.png"),
+	"crest": preload("res://assets/sprites/accessories/Crest.png"),
 	"horns": preload("res://assets/sprites/accessories/Horns.png"),
 }
 
@@ -64,7 +64,7 @@ func apply_alien(head_name: String,eyes_count: int, colour_name: String,accessor
 	
 	var accessory_key:= accessory_name.to_lower()
 	if ACCESSORY_TEXTURES.has(accessory_key):
-		accessory_rect.textures = ACCESSORY_TEXTURES[accessory_key]
+		accessory_rect.texture = ACCESSORY_TEXTURES[accessory_key]
 		accessory_rect.modulate = Color.WHITE
 		accessory_rect.show()
 	else:

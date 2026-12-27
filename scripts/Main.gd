@@ -22,13 +22,16 @@ const STAMP_DENIED_TEXTURE := preload("res://assets/sprites/Denied.png")
 @onready var bestiary_popup: Control = $BestiaryPopup
 @onready var left_page_label: Label = $BestiaryPopup/LeftPageLabel
 @onready var right_page_label: Label = $BestiaryPopup/RightPageLabel
-@onready var page_label: Label = $BestiaryPopup/PageLabel
+@onready var right_page_number: Label = $BestiaryPopup/RightPageNumber
+@onready var left_page_number: Label = $BestiaryPopup/LeftPageNumber
 @onready var hud_label: Label = $HudLabel
 @onready var feedback_label: Label = $FeedbackLabel
 @onready var game_over_popup: Panel = $GameOverPopup
 @onready var game_over_label: Label = $GameOverPopup/GameOverLabel
 @onready var dialogue_label:Label = $DialogueLabel
 @onready var stamp_mark: TextureRect = $StampMark
+@onready var rules_icon: TextureButton = $RulesButton
+@onready var bestiary_icon: TextureButton = $BestiaryButton
 
 #GENERATION DATAS
 const BESTIARY_DATA: Dictionary = {
@@ -66,6 +69,7 @@ var passport_tween: Tween
 var passport_slide_tween: Tween
 var active_doc_layout: TextureRect = null
 
+
 #ANIMATION STATE
 var main_home_pos: Vector2 = Vector2.ZERO
 var alien_home_pos: Vector2 = Vector2.ZERO
@@ -76,6 +80,7 @@ var dialogue_tween: Tween
 var stamp_tween: Tween
 var shake_tween: Tween
 var bestiary_flip_tween: Tween
+var alien_hop_tween: Tween
 
 #CURRENT ALIEN DATA
 var current_name: String = ""
@@ -131,11 +136,13 @@ func reset_game() -> void:
 	close_passport_instant()
 	bestiary_popup.hide()
 	rules_popup.show()
+	close_icon()
 	game_over_popup.hide()
 	update_rules_text()
 	update_bestiary_ui()
 	update_hud()
 	spawn_next_alien()
+	stamp_mark.hide()
 
 
 func update_rules_text() -> void:
@@ -156,7 +163,8 @@ func update_bestiary_ui() ->void:
 	var start_index:int = bestiary_page * SPECIES_PER_PAGE
 	left_page_label.text = format_species_entry(start_index)
 	right_page_label.text = format_species_entry(start_index + 1)
-	page_label.text = "PAGE " + str(bestiary_page + 1) + "/" + str(total_pages)
+	right_page_number.text = str(start_index + 1) + "/" + str(total_pages * SPECIES_PER_PAGE)
+	left_page_number.text = str(start_index + 2) + "/" + str(total_pages * SPECIES_PER_PAGE)
 
 
 func format_species_entry(index: int) -> String:
@@ -164,7 +172,7 @@ func format_species_entry(index: int) -> String:
 		return ""
 	var planet_name: String = species_names[index]
 	var traits: Dictionary = BESTIARY_DATA[planet_name]
-	return (planet_name.to_upper() + "\n\n" + "LIMBS: " + str(traits["limbs"]) + "\n" + "EYES: " + str(traits["eyes"]) + "\n" + "COLOR " + str(traits["colour"]) + "\n" + "HEAD: " + str(traits["head"]) + "\n" + "TRAIT: " + str(traits["accessory"]).to_upper())
+	return (planet_name.to_upper() + "\n\n" + "LIMBS: " + str(traits["limbs"]) + "\n" + "EYES: " + str(traits["eyes"]) + "\n" + "COLOR: " + str(traits["colour"]) + "\n" + "HEAD: " + str(traits["head"].to_upper()) + "\n" + "TRAIT: " + str(traits["accessory"]).to_upper())
 
 
 func change_bestiary_page(direction: int) -> void:
@@ -178,8 +186,8 @@ func change_bestiary_page(direction: int) -> void:
 	
 	bestiary_flip_tween = create_tween()
 	bestiary_flip_tween.set_parallel(true)
-	bestiary_flip_tween.tween_property(left_page_label, "scale:x", 0.0, 0.007)
-	bestiary_flip_tween.tween_property(right_page_label, "scale:x", 0.0, 0.007)
+	bestiary_flip_tween.tween_property(left_page_label, "scale:x", 0.0, 0.07)
+	bestiary_flip_tween.tween_property(right_page_label, "scale:x", 0.0, 0.07)
 	bestiary_flip_tween.chain().tween_callback(update_bestiary_ui)
 	bestiary_flip_tween.chain().set_parallel(true)
 	bestiary_flip_tween.tween_property(left_page_label, "scale:x", 1.0, 0.09)
@@ -213,7 +221,7 @@ func spawn_next_alien() -> void:
 		consecutive_anomalies += 1
 		var possible_anomalies: Array[String] = ["expired", "wrong_doc"]
 		if day >= 2:
-			possible_anomalies.append("bad_purposes")
+			possible_anomalies.append("bad_purpose")
 		if day >= 3:
 			possible_anomalies.append("lie_origin")
 			possible_anomalies.append("lie_limbs")
@@ -281,20 +289,21 @@ func update_passport_ui() -> void:
 
 	passport_popup.size = active_doc_layout.size
 
-	active_doc_layout.get_node("Photo").copy_traits_from(booth_alien)
+	var traits: Dictionary = BESTIARY_DATA[current_planet]
+	active_doc_layout.get_node("Photo").apply_alien(traits["head"], traits["eyes"], traits["colour"], traits["accessory"], current_mouth)
 	active_doc_layout.get_node("TitleLabel").text = doc_title
 	active_doc_layout.get_node("ClassLabel").text = "Class: Transit"
 	active_doc_layout.get_node("IdLabel").text = id_prefix + str(current_doc_id)
 	active_doc_layout.get_node("SectorLabel").text = "Sector: Outer"
 	active_doc_layout.get_node("NameLabel").text = "Name: " + current_name
 	active_doc_layout.get_node("PlanetLabel").text = "Planet: " + current_planet
-	active_doc_layout.get_node("ExpiresLabel").text = "Expires: " + str(current_expiry)
+	active_doc_layout.get_node("ExpiresLabel").text = "Expires: " + str(current_expire_date)
 	active_doc_layout.get_node("LimbsLabel").text = "Limbs: " + str(current_limbs)
 
 
 func set_passport_open(should_open: bool) -> void:
 	is_passport_open = should_open
-	if passport_tween:
+	if passport_tween and passport_tween.is_valid():
 		passport_tween.kill()
 
 	passport_popup.pivot_offset = passport_popup.size / 2.0
@@ -316,11 +325,12 @@ func set_passport_open(should_open: bool) -> void:
 
 func close_passport_instant() -> void:
 	is_passport_open = false
-	if passport_tween:
+	if passport_tween and passport_tween.is_valid():
 		passport_tween.kill()
 	passport_popup.scale = Vector2.ONE
 	passport_popup.modulate.a = 1.0
 	passport_popup.hide()
+	
 
 
 func toggle_rules() -> void:
@@ -329,6 +339,13 @@ func toggle_rules() -> void:
 	rules_popup.visible = not rules_popup.visible
 	if rules_popup.visible:
 		bestiary_popup.hide()
+	close_icon()
+
+
+func close_icon() -> void:
+	var any_popup_open: bool = rules_popup.visible or bestiary_popup.visible
+	rules_icon.visible = not any_popup_open
+	bestiary_icon.visible = not any_popup_open
 
 
 func toggle_bestiary() -> void:
@@ -337,13 +354,14 @@ func toggle_bestiary() -> void:
 	bestiary_popup.visible = not bestiary_popup.visible
 	if bestiary_popup.visible:
 		rules_popup.hide()
+	close_icon()
 
 
 func evaluate_current_alien() -> Dictionary:
 	if current_doc_type != "PASSPORT":
 		return {"valid": false, "reason": "Wrong doc type: " + current_doc_type}
-	if current_expiry <= CURRENT_YEAR:
-		return {"valid": false, "reason": "Passport expired in " + str(current_expiry) + "!"}
+	if current_expire_date <= CURRENT_YEAR:
+		return {"valid": false, "reason": "Passport expired in " + str(current_expire_date) + "!"}
 	if day >= 2 and current_purpose in bad_purposes:
 		return {"valid": false, "reason": "Suspicious purpose!"}
 	if day >= 3:
@@ -356,8 +374,9 @@ func evaluate_current_alien() -> Dictionary:
 
 
 func submit_decision(player_approved: bool) -> void:
-	if is_game_over:
+	if is_game_over or is_transitioning:
 		return
+	is_transitioning = true
 
 	var result: Dictionary = evaluate_current_alien()
 	var is_correct: bool = (player_approved == result["valid"])
@@ -373,10 +392,16 @@ func submit_decision(player_approved: bool) -> void:
 		show_feedback("WRONG! " + reason, Color.RED)
 
 	aliens_today += 1
+	update_hud()
+	animate_stamp_slam(player_approved)
+	await get_tree().create_timer(0.18).timeout
+	animate_alien_out(player_approved)
 	close_passport_instant()
+	await get_tree().create_timer(0.32).timeout
+	
+	is_transitioning = false
 
 	if strikes >= MAX_STRIKES:
-		update_hud()
 		trigger_end_screen(false)
 		return
 
@@ -384,13 +409,13 @@ func submit_decision(player_approved: bool) -> void:
 		day += 1
 		aliens_today = 0
 		if day > MAX_DAYS:
-			update_hud()
 			trigger_end_screen(true)
 			return
 		aliens_per_day = randi_range(MIN_ALIENS_PER_DAY,MAX_ALIENS_PER_DAY)
 		update_rules_text()
 		rules_popup.show()
 		bestiary_popup.hide()
+		close_icon()
 		show_feedback("Day " + str(day) + " started! Check new rules!", Color.YELLOW)
 
 	update_hud()
@@ -416,7 +441,10 @@ func trigger_end_screen(won: bool) -> void:
 	is_game_over = true
 	rules_popup.hide()
 	bestiary_popup.hide()
+	rules_icon.hide()
+	bestiary_icon.hide()
 	close_passport_instant()
+	
 
 	if won:
 		game_over_label.text = "SHIFT COMPLETE!\nYou survived all " + str(MAX_DAYS) + " days!\n\nFinal Score: " + str(score)
@@ -425,9 +453,133 @@ func trigger_end_screen(won: bool) -> void:
 	game_over_popup.show()
 
 
+#ANIMATIONS
+func setup_button_juice(button: BaseButton) -> void:
+	button.pivot_offset = button.size / 2.0
+	button.mouse_entered.connect(func(): tween_button_scale(button, Vector2(1.08,1.08), 0.09))
+	button.mouse_exited.connect(func(): tween_button_scale(button, Vector2.ONE, 0.1))
+	button.button_down.connect(func(): tween_button_scale(button, Vector2(0.90, 0.90), 0.05))
+	button.button_up.connect(func(): tween_button_scale(button,Vector2(1.08, 1.08), 0.085))
+
+
+func tween_button_scale(button: BaseButton, target: Vector2, duration: float) -> void:
+	button.pivot_offset = button.size / 2.0
+	if button.has_meta("juice_tween"):
+		var old_t: Tween = button.get_meta("juice_tween")
+		if old_t and old_t.is_valid():
+			old_t.kill()
+	var t: Tween = create_tween()
+	button.set_meta("juice_tween", t)
+	t.tween_property(button, "scale", target, duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	
+
+func stop_alien_tweens() -> void:
+	for t in [alien_idle_tween, alien_move_tween, alien_hop_tween]:
+		if t and t.is_valid():
+			t.kill()
+
+
+func animate_alien_in() -> void:
+	stop_alien_tweens()
+	booth_alien.position = alien_home_pos + Vector2(-320, 0)
+	booth_alien.scale = Vector2.ONE
+	booth_alien.modulate.a = 1.0
+	
+	alien_move_tween = create_tween()
+	alien_move_tween.tween_property(booth_alien, "position:x", alien_home_pos.x, 0.42).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	
+	alien_hop_tween = create_tween()
+	for h in [10.0, 6.0]:
+		alien_hop_tween.tween_property(booth_alien, "position:y", alien_home_pos.y - h, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		alien_hop_tween.tween_property(booth_alien, "position:y", alien_home_pos.y, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	alien_hop_tween.tween_callback(start_alien_idle)
+	
+
+func animate_alien_out(approved: bool) -> void:
+	stop_alien_tweens()
+	var exit_x: float = alien_home_pos.x + (320.0 if approved else -320.0)
+	alien_move_tween = create_tween()
+	alien_move_tween.set_parallel(true)
+	alien_move_tween.tween_property(booth_alien, "position:x", exit_x, 0.30).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	alien_move_tween.tween_property(booth_alien, "position:y", alien_home_pos.y + 8.0, 0.30)
+
+
+func start_alien_idle() -> void:
+	if alien_idle_tween and alien_idle_tween.is_valid():
+		alien_idle_tween.kill()
+	booth_alien.pivot_offset = Vector2(booth_alien.size.x / 2.0, booth_alien.size.y)
+	alien_idle_tween = create_tween().set_loops()
+	alien_idle_tween.tween_property(booth_alien, "scale", Vector2(1.0, 0.97), 0.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	alien_idle_tween.tween_property(booth_alien, "scale", Vector2(1.0, 1.0), 0.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func animate_passport_in() -> void:
+	if passport_slide_tween and passport_slide_tween.is_valid():
+		passport_slide_tween.kill()
+	var slot_pos := Vector2(
+		booth.position.x + booth.size.x / 2.0 - passport_button.size.x / 2.0,
+		booth.position.y + booth.size.y - 20.0
+	)
+	passport_button.position = slot_pos
+	passport_button.modulate.a = 0.0
+	passport_slide_tween = create_tween()
+	passport_slide_tween.set_parallel(true)
+	passport_slide_tween.tween_property(passport_button, "position", passport_home_pos, 0.36).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	passport_slide_tween.tween_property(passport_button, "modulate:a", 1.0, 0.14)
+
+
+func screen_shake(intensity: float = 5.0, duration: float = 0.14) -> void:
+	if shake_tween and shake_tween.is_valid():
+		shake_tween.kill()
+	position = main_home_pos
+	shake_tween = create_tween()
+	var steps: int = 5
+	var step_time: float = duration / float(steps)
+	for i in range(steps):
+		var offset := Vector2(randf_range(-intensity, intensity), randf_range(-intensity, intensity))
+		shake_tween.tween_property(self, "position", main_home_pos + offset, step_time)
+	shake_tween.tween_property(self, "position", main_home_pos, step_time)
+
+
+func animate_stamp_slam(approved: bool) -> void:
+	if stamp_tween and stamp_tween.is_valid():
+		stamp_tween.kill()
+
+	stamp_mark.texture = STAMP_APPROVED_TEXTURE if approved else STAMP_DENIED_TEXTURE
+	stamp_mark.pivot_offset = stamp_mark.size / 2.0
+	stamp_mark.rotation_degrees = randf_range(-14.0, -7.0) if approved else randf_range(7.0, 14.0)
+	stamp_mark.scale = Vector2(2.4, 2.4)
+	stamp_mark.modulate.a = 0.0
+	stamp_mark.show()
+
+	stamp_tween = create_tween()
+	stamp_tween.set_parallel(true)
+	stamp_tween.tween_property(stamp_mark, "scale", Vector2(0.92, 0.92), 0.11).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	stamp_tween.tween_property(stamp_mark, "modulate:a", 1.0, 0.08)
+	stamp_tween.chain().tween_callback(func(): screen_shake(6.0, 0.16))
+	stamp_tween.chain().tween_property(stamp_mark, "scale", Vector2.ONE, 0.07).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	stamp_tween.chain().tween_interval(0.35)
+	stamp_tween.chain().tween_property(stamp_mark, "modulate:a", 0.0, 0.18)
+	stamp_tween.chain().tween_callback(stamp_mark.hide)
+
+
+func set_dialogue(text: String) -> void:
+	if dialogue_tween and dialogue_tween.is_valid():
+		dialogue_tween.kill()
+	dialogue_label.text = text
+	if text.is_empty():
+		dialogue_label.visible_ratio = 1.0
+		return
+	dialogue_label.visible_ratio = 0.0
+	var duration: float = clampf(text.length() * 0.025, 0.2, 0.85)
+	dialogue_tween = create_tween()
+	dialogue_tween.tween_property(dialogue_label, "visible_ratio", 1.0, duration)
+
+
+
 #BUTTONS SIGNALS
 func _on_passport_button_pressed() -> void:
-	if not is_game_over:
+	if not is_game_over and not is_transitioning:
 		set_passport_open(not is_passport_open)
 
 
@@ -466,19 +618,19 @@ func _on_restart_button_pressed() -> void:
 func _on_purpose_button_pressed() -> void:
 	if is_game_over:
 		return
-	dialogue_label.text = current_purpose
+	set_dialogue(current_purpose)
 
 
 func _on_origin_button_pressed() -> void:
 	if is_game_over:
 		return
-	dialogue_label.text = "I traveled from " + spoken_planet + "."
+	set_dialogue("I traveled from " + spoken_planet + ".")
 
 
 func _on_limbs_button_pressed() -> void:
 	if is_game_over:
 		return
-	dialogue_label.text = "I have " + str(spoken_limbs) + " limbs, officer."
+	set_dialogue("I have " + str(spoken_limbs) + " limbs, officer.")
 
 
 func _input(event: InputEvent) -> void:
@@ -498,6 +650,7 @@ func _input(event: InputEvent) -> void:
 			set_passport_open(false)
 			rules_popup.hide()
 			bestiary_popup.hide()
+			close_icon()
 		elif event.keycode == KEY_1:
 			_on_purpose_button_pressed()
 		elif event.keycode == KEY_2:

@@ -62,7 +62,6 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="RulesButton" type="TextureButton" parent="." unique_id=1458162487]
-visible = false
 layout_mode = 0
 offset_left = 1130.0
 offset_top = 68.0
@@ -73,7 +72,6 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="BestiaryButton" type="TextureButton" parent="." unique_id=1622904627]
-visible = false
 layout_mode = 0
 offset_left = 1130.0
 offset_top = 204.0
@@ -128,7 +126,6 @@ offset_bottom = 607.0
 text = "[3] LIMBS?"
 
 [node name="DialogueLabel" type="Label" parent="." unique_id=729958010]
-visible = false
 layout_mode = 0
 offset_left = 415.0
 offset_top = 420.0
@@ -138,10 +135,10 @@ horizontal_alignment = 1
 
 [node name="HudLabel" type="Label" parent="." unique_id=83638059]
 layout_mode = 0
-offset_left = -20.0
-offset_top = 35.0
-offset_right = 340.0
-offset_bottom = 75.0
+offset_left = 15.0
+offset_top = 33.0
+offset_right = 375.0
+offset_bottom = 73.0
 text = "SCORE: 0 | STRIKES: 0/3"
 
 [node name="FeedbackLabel" type="Label" parent="." unique_id=142571984]
@@ -160,7 +157,6 @@ offset_right = 420.0
 offset_bottom = 560.0
 
 [node name="PassportLayout" type="TextureRect" parent="PassportPopup" unique_id=2017565728]
-visible = false
 layout_mode = 0
 offset_right = 360.0
 offset_bottom = 480.0
@@ -269,7 +265,6 @@ theme_override_font_sizes/font_size = 20
 text = "Class: Transit"
 
 [node name="IdCardLayout" type="TextureRect" parent="PassportPopup" unique_id=681976330]
-visible = false
 layout_mode = 0
 offset_right = 432.0
 offset_bottom = 288.0
@@ -371,7 +366,6 @@ theme_override_font_sizes/font_size = 20
 text = "Limbs: 4"
 
 [node name="RulesPopup" type="Control" parent="." unique_id=837954355]
-visible = false
 anchors_preset = 0
 offset_left = 940.0
 offset_top = 150.0
@@ -397,6 +391,7 @@ offset_left = -18.0
 offset_top = 57.0
 offset_right = 252.0
 offset_bottom = 345.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
 text = "Word"
 autowrap_mode = 2
 
@@ -425,6 +420,7 @@ offset_left = -48.0
 offset_top = -36.0
 offset_right = 128.0
 offset_bottom = 206.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
 autowrap_mode = 2
 
 [node name="RightPageLabel" type="Label" parent="BestiaryPopup" unique_id=1921964387]
@@ -434,46 +430,62 @@ offset_left = 149.0
 offset_top = -34.0
 offset_right = 325.0
 offset_bottom = 208.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
 autowrap_mode = 2
 
 [node name="PrevPageBtn" type="Button" parent="BestiaryPopup" unique_id=230602878]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = -71.0
-offset_top = 273.0
-offset_right = -51.0
-offset_bottom = 306.0
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 135.0
+offset_bottom = 253.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 20
-text = "<"
 
-[node name="PageLabel" type="Label" parent="BestiaryPopup" unique_id=1252353107]
+[node name="LeftPageNumber" type="Label" parent="BestiaryPopup" unique_id=1252353107]
 layout_mode = 0
-offset_left = 100.0
-offset_top = 372.0
-offset_right = 250.0
-offset_bottom = 400.0
+offset_left = -45.0
+offset_top = 187.0
+offset_right = -17.0
+offset_bottom = 215.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
+horizontal_alignment = 1
+
+[node name="RightPageNumber" type="Label" parent="BestiaryPopup" unique_id=1017593211]
+layout_mode = 0
+offset_left = 288.0
+offset_top = 186.0
+offset_right = 316.0
+offset_bottom = 214.0
+theme_override_colors/font_color = Color(0.101960786, 0.12156863, 0.16078432, 1)
 horizontal_alignment = 1
 
 [node name="NextPageBtn" type="Button" parent="BestiaryPopup" unique_id=557110179]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = 327.0
-offset_top = 278.0
-offset_right = 347.0
-offset_bottom = 311.0
+offset_left = 149.0
+offset_top = -50.0
+offset_right = 332.0
+offset_bottom = 246.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 20
-text = ">"
 
 [node name="StampMark" type="TextureRect" parent="." unique_id=1881541320]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 138.0
+offset_top = 306.0
+offset_right = 330.0
+offset_bottom = 402.0
 
 [node name="GameOverPopup" type="Panel" parent="." unique_id=902513875]
-visible = false
 layout_mode = 0
-offset_left = 390.0
-offset_top = 200.0
-offset_right = 890.0
-offset_bottom = 480.0
+offset_left = 387.0
+offset_top = 204.0
+offset_right = 887.0
+offset_bottom = 484.0
 
 [node name="GameOverLabel" type="Label" parent="GameOverPopup" unique_id=620238342]
 custom_minimum_size = Vector2(1, 0)
