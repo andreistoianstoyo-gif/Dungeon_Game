@@ -11,8 +11,8 @@ const STAMP_APPROVED_TEXTURE := preload("res://assets/sprites/Approved.png")
 const STAMP_DENIED_TEXTURE := preload("res://assets/sprites/Denied.png")
 
 #NODES REFERENCES
-@onready var booth = $Booth
-@onready var booth_alien = $Booth/Alien
+@onready var booth = $Background/Booth
+@onready var booth_alien = $Background/Booth/Alien
 @onready var passport_button: TextureButton = $PassportButton
 @onready var passport_popup: Control = $PassportPopup
 @onready var passport_layout: TextureRect = $PassportPopup/PassportLayout
@@ -24,23 +24,23 @@ const STAMP_DENIED_TEXTURE := preload("res://assets/sprites/Denied.png")
 @onready var right_page_label: Label = $BestiaryPopup/RightPageLabel
 @onready var right_page_number: Label = $BestiaryPopup/RightPageNumber
 @onready var left_page_number: Label = $BestiaryPopup/LeftPageNumber
-@onready var hud_label: Label = $HudLabel
-@onready var feedback_label: Label = $FeedbackLabel
-@onready var game_over_popup: Panel = $GameOverPopup
-@onready var game_over_label: Label = $GameOverPopup/GameOverLabel
-@onready var dialogue_label:Label = $DialogueLabel
+@onready var hud_label: Label = $CanvasLayer/HudLabel
+@onready var feedback_label: Label = $CanvasLayer/FeedbackLabel
+@onready var game_over_popup: Panel = $CanvasLayer/GameOverPopup
+@onready var game_over_label: Label = $CanvasLayer/GameOverPopup/GameOverLabel
+@onready var dialogue_label:Label = $CanvasLayer/DialogueLabel
 @onready var stamp_mark: TextureRect = $StampMark
-@onready var rules_icon: TextureButton = $RulesButton
-@onready var bestiary_icon: TextureButton = $BestiaryButton
+@onready var rules_icon: TextureButton = $CanvasLayer/RulesButton
+@onready var bestiary_icon: TextureButton = $CanvasLayer/BestiaryButton
 
 #GENERATION DATAS
 const BESTIARY_DATA: Dictionary = {
 	"Mars": {"eyes": 2, "colour": "GREEN", "limbs": 4, "head": "round", "accessory": "antennae"},
 	"Zorgon": {"eyes": 2, "colour": "PURPLE", "limbs": 6, "head": "square", "accessory": "horns"},
-	"Volor": {"eyes": 1, "colour": "ORANGE", "limbs": 2, "head": "pear", "accessory": "crest"},
+	"Volor": {"eyes": 1, "colour": "ORANGE", "limbs": 2, "head": "triangle", "accessory": "crest"},
 	"Darolan": {"eyes": 6, "colour": "YELLOW", "limbs": 2, "head": "wide", "accessory": "horns"},
 	"Titan": {"eyes": 2, "colour": "RED", "limbs": 8, "head": "oval", "accessory": "horns"},
-	"Pluto": {"eyes": 4, "colour": "ORANGE", "limbs": 4, "head": "pear", "accessory": "antennae"},
+	"Pluto": {"eyes": 4, "colour": "ORANGE", "limbs": 4, "head": "triangle", "accessory": "antennae"},
 	"Alpha-Qent": {"eyes": 4, "colour": "BLUE", "limbs": 6, "head": "round", "accessory": "antennae"},
 	"Pandora": {"eyes": 2, "colour": "BLUE", "limbs": 4, "head": "oval", "accessory": "crest"},
 	"Kira": {"eyes": 4, "colour": "PINK", "limbs": 6, "head": "wide", "accessory": "crest"},
@@ -86,6 +86,7 @@ var alien_hop_tween: Tween
 var current_name: String = ""
 var current_planet: String = ""
 var current_mouth: String = "neutral"
+var current_clothes: String = ""
 var current_doc_type: String = "PASSPORT"
 var current_doc_id: int = 10000
 var current_expire_date: int = 2030
@@ -103,7 +104,7 @@ func _ready() -> void:
 	passport_home_pos = passport_button.position
 	stamp_mark.hide()
 	
-	for button_path in ["ApproveButton","DenyButton","RulesButton","BestiaryButton","PassportButton","PurposeButton","OriginButton","LimbsButton"]:
+	for button_path in ["ApproveButton","DenyButton","CanvasLayer/RulesButton","CanvasLayer/BestiaryButton","PassportButton","CanvasLayer/PurposeButton","CanvasLayer/OriginButton","CanvasLayer/LimbsButton"]:
 		if has_node(button_path):
 			setup_button_juice(get_node(button_path))
 			
@@ -200,6 +201,7 @@ func spawn_next_alien() -> void:
 	current_name = first_names.pick_random() + " " + last_names.pick_random()
 	current_planet = species_names.pick_random()
 	current_mouth = booth_alien.get_random_mouth()
+	current_clothes = booth_alien.get_random_cloth()
 	current_doc_id = randi_range(10000,99999)
 	current_doc_type = "PASSPORT"
 	current_expire_date = randi_range(2027,2040)
@@ -211,7 +213,7 @@ func spawn_next_alien() -> void:
 	is_lying = false
 	
 	var traits: Dictionary = BESTIARY_DATA[current_planet]
-	booth_alien.apply_alien(traits["head"], traits["eyes"], traits["colour"], traits["accessory"], current_mouth)
+	booth_alien.apply_alien(traits["head"], traits["eyes"], traits["colour"], traits["accessory"], current_mouth,current_clothes)
 	
 	var anomaly_chance: float = 0.25 + (day - 1) * 0.05
 	var is_first_alien: bool = (day == 1 and aliens_today == 0)
@@ -290,7 +292,7 @@ func update_passport_ui() -> void:
 	passport_popup.size = active_doc_layout.size
 
 	var traits: Dictionary = BESTIARY_DATA[current_planet]
-	active_doc_layout.get_node("Photo").apply_alien(traits["head"], traits["eyes"], traits["colour"], traits["accessory"], current_mouth)
+	active_doc_layout.get_node("Photo").apply_alien(traits["head"], traits["eyes"], traits["colour"], traits["accessory"], current_mouth,current_clothes)
 	active_doc_layout.get_node("TitleLabel").text = doc_title
 	active_doc_layout.get_node("ClassLabel").text = "Class: Transit"
 	active_doc_layout.get_node("IdLabel").text = id_prefix + str(current_doc_id)
@@ -497,6 +499,7 @@ func animate_alien_in() -> void:
 
 func animate_alien_out(approved: bool) -> void:
 	stop_alien_tweens()
+	booth_alien.stop_talking()
 	var exit_x: float = alien_home_pos.x + (320.0 if approved else -320.0)
 	alien_move_tween = create_tween()
 	alien_move_tween.set_parallel(true)
@@ -568,12 +571,15 @@ func set_dialogue(text: String) -> void:
 		dialogue_tween.kill()
 	dialogue_label.text = text
 	if text.is_empty():
+		booth_alien.stop_talking()
 		dialogue_label.visible_ratio = 1.0
 		return
 	dialogue_label.visible_ratio = 0.0
 	var duration: float = clampf(text.length() * 0.025, 0.2, 0.85)
+	booth_alien.start_talking()
 	dialogue_tween = create_tween()
 	dialogue_tween.tween_property(dialogue_label, "visible_ratio", 1.0, duration)
+	dialogue_tween.tween_callback(booth_alien.stop_talking)
 
 
 

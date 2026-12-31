@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8smnjxwlq0ab"
-path="res://.godot/imported/WavyMouth.png-1715405c5ea66118b55a0dd429f1beb4.ctex"
+uid="uid://bnrwh5ahj8ts8"
+path="res://.godot/imported/WideHead.png-849336d75d4cda591a653817b52f939f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/mouths/WavyMouth.png"
-dest_files=["res://.godot/imported/WavyMouth.png-1715405c5ea66118b55a0dd429f1beb4.ctex"]
+source_file="res://assets/sprites/head_shapes/WideHead.png"
+dest_files=["res://.godot/imported/WideHead.png-849336d75d4cda591a653817b52f939f.ctex"]
 
 [params]
 

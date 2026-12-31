@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqvd8jdcjlxli"
-path="res://.godot/imported/WideShape.png-9a3a9a1d9dca6ac8ccc85b963765cf85.ctex"
+uid="uid://b1vndyy73rg6u"
+path="res://.godot/imported/CrestShadow.png-9c4c6edeb9dabe3cb03bba142890b9cd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/head_shapes/WideShape.png"
-dest_files=["res://.godot/imported/WideShape.png-9a3a9a1d9dca6ac8ccc85b963765cf85.ctex"]
+source_file="res://assets/sprites/accessories/CrestShadow.png"
+dest_files=["res://.godot/imported/CrestShadow.png-9c4c6edeb9dabe3cb03bba142890b9cd.ctex"]
 
 [params]
 

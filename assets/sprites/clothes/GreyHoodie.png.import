@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8g383172gd1k"
-path="res://.godot/imported/Background2.png-c22cc066c85ba50097ab7c739cee6cfc.ctex"
+uid="uid://b1ai68jk00ryp"
+path="res://.godot/imported/GreyHoodie.png-6cec3dc885abe95a2bf2f95c327aeb84.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/Background2.png"
-dest_files=["res://.godot/imported/Background2.png-c22cc066c85ba50097ab7c739cee6cfc.ctex"]
+source_file="res://assets/sprites/clothes/GreyHoodie.png"
+dest_files=["res://.godot/imported/GreyHoodie.png-6cec3dc885abe95a2bf2f95c327aeb84.ctex"]
 
 [params]
 

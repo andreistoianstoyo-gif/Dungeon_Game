@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://co0aot38nydmx"
-path="res://.godot/imported/PearShape.png-b5b55ddf0ed5ff96a595f6eb752c43e1.ctex"
+uid="uid://c54bdmx2wsyb5"
+path="res://.godot/imported/HornsShadow.png-0cfa30acdf4a48302b80647cc09f9375.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/head_shapes/PearShape.png"
-dest_files=["res://.godot/imported/PearShape.png-b5b55ddf0ed5ff96a595f6eb752c43e1.ctex"]
+source_file="res://assets/sprites/accessories/HornsShadow.png"
+dest_files=["res://.godot/imported/HornsShadow.png-0cfa30acdf4a48302b80647cc09f9375.ctex"]
 
 [params]
 

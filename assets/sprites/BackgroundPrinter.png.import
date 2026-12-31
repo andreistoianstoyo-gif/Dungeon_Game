@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nb6afho1pvd"
-path="res://.godot/imported/Background.png-4e7706ef682cc0d3d504c310fedc1216.ctex"
+uid="uid://cu6rahaimfav1"
+path="res://.godot/imported/BackgroundPrinter.png-c24fd8f944dea5ede92b2502e78ec7f8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/Background.png"
-dest_files=["res://.godot/imported/Background.png-4e7706ef682cc0d3d504c310fedc1216.ctex"]
+source_file="res://assets/sprites/BackgroundPrinter.png"
+dest_files=["res://.godot/imported/BackgroundPrinter.png-c24fd8f944dea5ede92b2502e78ec7f8.ctex"]
 
 [params]
 

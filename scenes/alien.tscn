@@ -1,13 +1,42 @@
 [gd_scene format=3 uid="uid://h7qc0l26e7q3"]
 
 [ext_resource type="Script" uid="uid://dvnb3pfflrf2x" path="res://scripts/Alien.gd" id="1_h100l"]
+[ext_resource type="Texture2D" uid="uid://cbxau536vv8pa" path="res://assets/sprites/clothes/Neck.png" id="2_87urc"]
+[ext_resource type="Texture2D" uid="uid://b1ai68jk00ryp" path="res://assets/sprites/clothes/GreyHoodie.png" id="3_xd2hs"]
+[ext_resource type="Texture2D" uid="uid://dnrfutwcydsvt" path="res://assets/sprites/head_shapes/RoundHead.png" id="4_s6rwo"]
+[ext_resource type="Texture2D" uid="uid://dssbqdmj2s01g" path="res://assets/sprites/eyes/TwoEyes.png" id="5_s03fr"]
+[ext_resource type="Texture2D" uid="uid://cuuq2anxy8bon" path="res://assets/sprites/mouths/SmileMouth.png" id="6_ek445"]
+[ext_resource type="Texture2D" uid="uid://dmfjaya0ysvho" path="res://assets/sprites/accessories/AntennaeShadow.png" id="7_454pd"]
+[ext_resource type="Texture2D" uid="uid://fnrwn75oauhi" path="res://assets/sprites/accessories/Antennae.png" id="8_vr5s4"]
 
 [node name="Alien" type="Control" unique_id=1036895148]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 256.0
-offset_bottom = 256.0
+offset_right = 320.0
+offset_bottom = 320.0
 script = ExtResource("1_h100l")
+
+[node name="Neck" type="TextureRect" parent="." unique_id=1314720040]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_87urc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Clothes" type="TextureRect" parent="." unique_id=1952301177]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_xd2hs")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Head" type="TextureRect" parent="." unique_id=1909685470]
 layout_mode = 1
@@ -17,6 +46,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("4_s6rwo")
 expand_mode = 1
 stretch_mode = 5
 
@@ -28,6 +58,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("5_s03fr")
 expand_mode = 1
 stretch_mode = 5
 
@@ -39,8 +70,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("6_ek445")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="AccessoryShadow" type="TextureRect" parent="." unique_id=1782274600]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_454pd")
 
 [node name="Accessory" type="TextureRect" parent="." unique_id=1622304598]
 layout_mode = 1
@@ -50,5 +91,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("8_vr5s4")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Timer" type="Timer" parent="." unique_id=1371173309]
+wait_time = 0.09
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

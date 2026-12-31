@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cl02alrt7xmmj"
-path="res://.godot/imported/OvalShape.png-9e4d199ebd878cad0ddec570b1f769f1.ctex"
+uid="uid://bdwak83bck77e"
+path="res://.godot/imported/SadMouth.png-eb90fae21501e48a602f782d157b3097.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/head_shapes/OvalShape.png"
-dest_files=["res://.godot/imported/OvalShape.png-9e4d199ebd878cad0ddec570b1f769f1.ctex"]
+source_file="res://assets/sprites/mouths/SadMouth.png"
+dest_files=["res://.godot/imported/SadMouth.png-eb90fae21501e48a602f782d157b3097.ctex"]
 
 [params]
 
